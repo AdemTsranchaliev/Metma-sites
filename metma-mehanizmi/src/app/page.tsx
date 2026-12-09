@@ -62,8 +62,9 @@ export default function Home() {
 
         {hero ? (
           <div className="home-hero-media absolute inset-y-0 right-0 w-full lg:w-[58%]">
+            <div className="absolute inset-y-[12%] right-[4%] hidden w-[78%] rounded-sm bg-[#d8d4cd]/80 lg:block" />
             <Image
-              src={hero.images[0]}
+              src={hero.images[1] ?? hero.images[0]}
               alt=""
               fill
               priority
@@ -73,7 +74,7 @@ export default function Home() {
           </div>
         ) : null}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#eceae6] via-[#eceae6]/88 to-[#eceae6]/35 lg:bg-gradient-to-r lg:from-[#eceae6] lg:via-[#eceae6]/92 lg:to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#eceae6] via-[#eceae6]/90 to-[#eceae6]/40 lg:bg-gradient-to-r lg:from-[#eceae6] lg:via-[#eceae6]/95 lg:to-transparent" />
 
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.25rem)] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 sm:px-8 sm:pb-16 lg:justify-center lg:pb-20">
           <div className="home-hero-copy max-w-xl">
@@ -81,7 +82,7 @@ export default function Home() {
             <h1 className="mt-3 max-w-[14ch] text-[clamp(1.65rem,3.6vw,2.65rem)] font-semibold leading-[1.1] tracking-tight text-ink">
               Механизми за мека мебел
             </h1>
-            <p className="mt-5 max-w-md text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-md text-base leading-7 text-[#4f4b46] sm:text-lg sm:leading-8">
               Серийно производство в Пазарджик. На склад и по заявка.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
