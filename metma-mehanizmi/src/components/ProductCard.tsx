@@ -13,9 +13,9 @@ export function ProductCard({ product }: { product: Product }) {
             src={product.images[0]}
             alt={product.title}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 25vw, 50vw"
             className={`transition duration-700 group-hover:scale-[1.04] ${
-              product.category === "displays" ? "object-cover" : "object-contain p-6"
+              product.category === "displays" ? "object-cover" : "object-contain p-3 sm:p-6"
             }`}
           />
         </div>
