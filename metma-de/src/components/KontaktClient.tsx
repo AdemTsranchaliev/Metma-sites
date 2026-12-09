@@ -191,7 +191,6 @@ export function KontaktClient() {
                     fill
                     className="object-contain p-2"
                     sizes="96px"
-                    unoptimized={product.image.startsWith("http")}
                   />
                 </div>
                 <div className="min-w-0 flex-1 self-center">

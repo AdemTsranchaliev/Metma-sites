@@ -137,7 +137,6 @@ export default async function BlogPostPage({ params }: Props) {
               quality={85}
               className="object-cover"
               sizes="(max-width:768px) 100vw, 920px"
-              unoptimized={post.image.startsWith("http")}
             />
           </div>
         </div>
@@ -279,7 +278,6 @@ export default async function BlogPostPage({ params }: Props) {
                       quality={70}
                       className="object-cover transition duration-500 group-hover:scale-[1.04]"
                       sizes="(max-width:640px) 110px, 400px"
-                      unoptimized={item.image.startsWith("http")}
                     />
                   </div>
                   <div className="flex flex-col justify-center sm:pt-4">

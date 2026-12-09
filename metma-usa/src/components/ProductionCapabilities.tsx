@@ -1,3 +1,4 @@
+import { MediaImg } from "@/components/MediaImg";
 import { productionImages } from "@/data/content";
 
 export function ProductionCapabilities() {
@@ -14,9 +15,24 @@ export function ProductionCapabilities() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {lead ? <img src={lead.src} alt={lead.alt} className="col-span-2 h-52 w-full rounded-[1.4rem] object-cover sm:h-64" /> : null}
+          {lead ? (
+            <MediaImg
+              src={lead.src}
+              alt={lead.alt}
+              className="col-span-2 h-52 w-full rounded-[1.4rem] object-cover sm:h-64"
+              sizes="(max-width:1024px) 100vw, 60vw"
+              widths={[640, 960, 1280]}
+            />
+          ) : null}
           {rest.map((image) => (
-            <img key={image.src} src={image.src} alt={image.alt} className="h-36 w-full rounded-[1.4rem] object-cover sm:h-44" />
+            <MediaImg
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              className="h-36 w-full rounded-[1.4rem] object-cover sm:h-44"
+              sizes="(max-width:1024px) 50vw, 30vw"
+              widths={[320, 480, 640]}
+            />
           ))}
         </div>
       </div>

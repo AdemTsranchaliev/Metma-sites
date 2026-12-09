@@ -14,19 +14,23 @@ const remotePatterns = [
   },
 ];
 
-const nextConfig: NextConfig = isGithubPages
-  ? {
-      output: "export",
-      basePath,
-      assetPrefix: basePath,
-      trailingSlash: true,
-      images: { unoptimized: true, remotePatterns },
-      env: {
-        NEXT_PUBLIC_BASE_PATH: basePath,
-      },
-    }
-  : {
-      images: { remotePatterns },
-    };
+const nextConfig: NextConfig = {
+  images: {
+    loader: "custom",
+    loaderFile: "./imageLoader.ts",
+    remotePatterns,
+  },
+  ...(isGithubPages
+    ? {
+        output: "export" as const,
+        basePath,
+        assetPrefix: basePath,
+        trailingSlash: true,
+        env: {
+          NEXT_PUBLIC_BASE_PATH: basePath,
+        },
+      }
+    : {}),
+};
 
 export default nextConfig;

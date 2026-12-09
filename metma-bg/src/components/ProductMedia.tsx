@@ -45,7 +45,6 @@ export function ProductMedia({ name, images, videoUrl, videoLabel }: Props) {
             fill
             className="object-contain p-6 md:p-8"
             sizes="(max-width:1024px) 100vw, 50vw"
-            unoptimized={photo.endsWith(".png") || photo.startsWith("http")}
           />
         ) : null}
         {active !== "video" && videoUrl ? (
@@ -81,7 +80,6 @@ export function ProductMedia({ name, images, videoUrl, videoLabel }: Props) {
                   fill
                   className="object-contain p-1.5"
                   sizes="72px"
-                  unoptimized={src.endsWith(".png") || src.startsWith("http")}
                 />
               </button>
             );
@@ -100,7 +98,6 @@ export function ProductMedia({ name, images, videoUrl, videoLabel }: Props) {
                 fill
                 className="object-contain p-1.5 opacity-80"
                 sizes="72px"
-                unoptimized={photos[0].endsWith(".png") || photos[0].startsWith("http")}
               />
             ) : null}
             <span className="absolute inset-0 flex items-center justify-center bg-black/25 text-white">

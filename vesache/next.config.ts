@@ -8,7 +8,8 @@ const actionsStub = path.join(__dirname, "src/app/kontakti/actions.static.ts");
 const nextConfig: NextConfig = {
   serverExternalPackages: ["nodemailer"],
   images: {
-    unoptimized: isGithubPages,
+    loader: "custom",
+    loaderFile: "./imageLoader.ts",
     remotePatterns: [{ protocol: "https", hostname: "media.metma-bg.com" }],
   },
   ...(isGithubPages

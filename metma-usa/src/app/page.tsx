@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MediaImg } from "@/components/MediaImg";
 import { ProductGrid } from "@/components/ProductGrid";
 import { InquiryForm } from "@/components/InquiryForm";
 import { ProductionCapabilities } from "@/components/ProductionCapabilities";
@@ -41,7 +42,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end">
-            <img src="/images/hero-bunny.webp" alt="Easter bunny with colored eggs and paints" className="w-full" />
+            <MediaImg src="/images/hero-bunny.webp" alt="Easter bunny with colored eggs and paints" className="w-full" sizes="(max-width:1024px) 90vw, 520px" widths={[320, 520, 720, 960]} loading="eager" />
           </div>
         </div>
       </section>
@@ -56,10 +57,12 @@ export default async function HomePage() {
               return (
                 <Link key={tile.slug} href={match?.href ?? `/products/${tile.slug}`} className="group flex flex-col items-center text-center">
                   <div className="flex h-32 w-full items-end justify-center sm:h-40 lg:h-44">
-                    <img
+                    <MediaImg
                       src={tile.image}
                       alt=""
                       className="max-h-32 w-full object-contain drop-shadow-[0_12px_16px_rgba(28,25,23,0.14)] transition duration-300 group-hover:-translate-y-1.5 sm:max-h-40 lg:max-h-44"
+                      sizes="(max-width:1024px) 45vw, 22vw"
+                      widths={[200, 320, 420]}
                     />
                   </div>
                   <h3 className="font-display mt-3 text-xl leading-tight text-[var(--usa-ink)] sm:text-2xl">{tile.title}</h3>
@@ -74,7 +77,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="pointer-events-none relative -mt-6 h-40 overflow-hidden sm:-mt-4 sm:h-52 lg:h-64" aria-hidden>
-          <img src="/images/meadow-band.webp" alt="" className="absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom" />
+          <MediaImg src="/images/meadow-band.webp" alt="" className="absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom" sizes="100vw" widths={[640, 960, 1280, 1600]} />
         </div>
       </section>
 
@@ -97,7 +100,7 @@ export default async function HomePage() {
         <div className="container-usa grid items-center gap-8 md:grid-cols-2">
           <div className="overflow-hidden rounded-[1.6rem] bg-white shadow-[0_16px_40px_-24px_rgba(12,35,64,0.45)] ring-1 ring-black/5">
             <div className="color-bar" />
-            <img src="/images/map.webp" alt="Metma history from 1989 to 2021" className="w-full" />
+            <MediaImg src="/images/map.webp" alt="Metma history from 1989 to 2021" className="w-full" sizes="(max-width:768px) 100vw, 50vw" widths={[480, 720, 960, 1200]} />
           </div>
           <div>
             <p className="eyebrow text-[var(--usa-red)]">Since 1989</p>

@@ -174,7 +174,6 @@ export default async function ProductSlugPage({ params }: Props) {
                       fill
                       className="object-contain p-8"
                       sizes="(max-width:1024px) 100vw, 50vw"
-                      unoptimized={src.endsWith(".png")}
                     />
                   </div>
                 ))

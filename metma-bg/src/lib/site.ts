@@ -1,3 +1,5 @@
+import { siteAssetUrl } from "@/lib/media";
+
 export const siteConfig = {
   code: "Bg" as const,
   name: "METMA ЕАД",
@@ -16,7 +18,7 @@ export const siteConfig = {
   defaultTitle: "METMA | Боя за яйца и великденски украси",
   defaultDescription:
     "Единствената фирма за боя за яйца в България с изцяло затворено производство. Бои, комплекти, украси и рекламни дисплеи от 1999 г.",
-  ogImage: "/images/hero/metma-baner.png",
+  ogImage: siteAssetUrl("/images/hero/metma-baner.png"),
   address: {
     street: "Генерал Гурко 6, ет. 3",
     city: "Пазарджик",

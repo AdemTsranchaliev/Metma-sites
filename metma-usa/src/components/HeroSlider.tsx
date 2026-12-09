@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MediaImg } from "@/components/MediaImg";
 import { banners } from "@/data/content";
 
 export function HeroSlider() {
@@ -21,13 +22,16 @@ export function HeroSlider() {
     <section className="relative bg-white" aria-roledescription="carousel">
       <div className="relative overflow-hidden">
         {banners.map((banner, bannerIndex) => (
-          <img
+          <MediaImg
             key={banner.src}
             src={banner.src}
             alt={banner.alt}
             width={1920}
             height={500}
             className={`block h-auto w-full ${bannerIndex === index ? "" : "hidden"}`}
+            sizes="100vw"
+            widths={[640, 960, 1280, 1600, 1920]}
+            loading={bannerIndex === 0 ? "eager" : "lazy"}
           />
         ))}
         <button

@@ -1,3 +1,5 @@
+import { siteAssetUrl } from "@/lib/media";
+
 export const siteConfig = {
   code: "De" as const,
   name: "METMA Ltd.",
@@ -12,7 +14,7 @@ export const siteConfig = {
   defaultTitle: "METMA | Eierfarben und Osterdekorationen",
   defaultDescription:
     "Hersteller von Eierfarben, Dekorationssets, Werbedisplays und Osterprodukten. Eigene Produktion seit 1999 — für Handel und Familie.",
-  ogImage: "/images/hero-color-burst.jpg",
+  ogImage: siteAssetUrl("/images/hero-color-burst.jpg"),
   address: {
     street: "General Gurko 6, et. 3",
     city: "Pazardzhik",

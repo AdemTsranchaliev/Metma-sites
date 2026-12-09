@@ -50,7 +50,6 @@ export async function HomeProducts({ locale }: { locale: Locale }) {
                     fill
                     className="object-contain p-3 transition duration-500 group-hover:scale-105 sm:p-4"
                     sizes="(max-width:640px) 45vw, 22vw"
-                    unoptimized={product.image.endsWith(".png")}
                   />
                 </div>
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[var(--metma-mute)]">

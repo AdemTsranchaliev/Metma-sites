@@ -21,7 +21,6 @@ export async function HomeJournal() {
               quality={72}
               className="object-cover"
               sizes="(max-width:1024px) 100vw, 560px"
-              unoptimized={post.image.startsWith("http")}
             />
           </div>
         </Reveal>

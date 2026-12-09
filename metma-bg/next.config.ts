@@ -8,7 +8,8 @@ const basePath = isGithubPages
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: isGithubPages,
+    loader: "custom",
+    loaderFile: "./imageLoader.ts",
     remotePatterns: [{ protocol: "https", hostname: "media.metma-bg.com" }],
   },
   ...(isGithubPages

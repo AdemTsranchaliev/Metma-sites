@@ -188,10 +188,6 @@ export default async function ProdukteSlugPage({ params }: Props) {
                   quality={85}
                   className="object-contain p-5 transition duration-500 md:p-8"
                   sizes="(max-width:1024px) 90vw, 520px"
-                  unoptimized={
-                    product.image.startsWith("http") ||
-                    product.image.endsWith(".png")
-                  }
                 />
               </div>
             )}

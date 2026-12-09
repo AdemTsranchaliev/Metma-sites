@@ -6,13 +6,17 @@ const basePath = isGithubPages
   : "";
 
 const nextConfig: NextConfig = {
+  images: {
+    loader: "custom",
+    loaderFile: "./imageLoader.ts",
+    remotePatterns: [{ protocol: "https", hostname: "media.metma-bg.com" }],
+  },
   ...(isGithubPages
     ? {
         output: "export" as const,
         basePath,
         assetPrefix: basePath,
         trailingSlash: true,
-        images: { unoptimized: true },
         env: {
           NEXT_PUBLIC_BASE_PATH: basePath,
         },

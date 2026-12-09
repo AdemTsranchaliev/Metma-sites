@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MediaImg } from "@/components/MediaImg";
 import { contact, productionImages, team } from "@/data/content";
 
 export const metadata: Metadata = { title: "About" };
@@ -59,7 +60,14 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             {dyes ? (
-              <img src={dyes.src} alt={dyes.alt} className="h-72 w-full rounded-[1.8rem] object-cover shadow-[0_24px_50px_-28px_rgba(12,35,64,0.55)] sm:h-[26rem]" />
+              <MediaImg
+                src={dyes.src}
+                alt={dyes.alt}
+                className="h-72 w-full rounded-[1.8rem] object-cover shadow-[0_24px_50px_-28px_rgba(12,35,64,0.55)] sm:h-[26rem]"
+                sizes="(max-width:1024px) 100vw, 50vw"
+                widths={[640, 960, 1200]}
+                loading="eager"
+              />
             ) : null}
             <dl className="absolute inset-x-3 bottom-3 grid grid-cols-3 gap-2 sm:inset-x-4 sm:bottom-4">
               {stats.map(([value, label]) => (
@@ -103,11 +111,13 @@ export default function AboutPage() {
               const ring = rings[index % rings.length];
               return (
                 <figure key={person.name} className="flex items-center gap-4 rounded-[1.6rem] bg-white p-4 shadow-[0_18px_40px_-30px_rgba(12,35,64,0.7)] md:flex-col md:px-6 md:py-8 md:text-center">
-                  <img
+                  <MediaImg
                     src={person.image}
                     alt=""
                     className="h-24 w-24 shrink-0 rounded-full object-cover md:h-44 md:w-44"
                     style={{ boxShadow: `0 0 0 3px white, 0 0 0 6px ${ring}` }}
+                    sizes="(max-width:768px) 96px, 176px"
+                    widths={[96, 176, 352]}
                   />
                   <figcaption>
                     <p className="font-display text-2xl leading-tight text-[var(--usa-navy)]">{titleCase(person.name)}</p>
@@ -123,7 +133,15 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-white">
-        {factory ? <img src={factory.src} alt="" className="h-64 w-full object-cover sm:h-80" /> : null}
+        {factory ? (
+          <MediaImg
+            src={factory.src}
+            alt=""
+            className="h-64 w-full object-cover sm:h-80"
+            sizes="100vw"
+            widths={[640, 960, 1280, 1600]}
+          />
+        ) : null}
         <div className="container-usa relative z-10 -mt-16 pb-14 sm:-mt-20 sm:pb-20">
           <div className="grid items-stretch gap-4 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="rounded-[1.6rem] bg-white p-6 shadow-[0_20px_50px_-28px_rgba(12,35,64,0.45)] ring-1 ring-black/5 sm:p-8">
@@ -133,7 +151,15 @@ export default function AboutPage() {
                 Our production facilities have a wide range of capabilities for various egg dye products. Among all we have extensive experience in production of Easter egg dyes and packaging.
               </p>
             </div>
-            {line ? <img src={line.src} alt={line.alt} className="h-56 w-full rounded-[1.6rem] object-cover sm:h-full sm:min-h-56" /> : null}
+            {line ? (
+              <MediaImg
+                src={line.src}
+                alt={line.alt}
+                className="h-56 w-full rounded-[1.6rem] object-cover sm:h-full sm:min-h-56"
+                sizes="(max-width:1024px) 100vw, 40vw"
+                widths={[480, 720, 960]}
+              />
+            ) : null}
           </div>
         </div>
       </section>

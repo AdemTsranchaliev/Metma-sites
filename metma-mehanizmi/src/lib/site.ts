@@ -1,4 +1,4 @@
-import { productImageUrl } from "@/lib/media";
+import { productImageUrl, siteAssetUrl } from "@/lib/media";
 
 export const siteConfig = {
   code: "Meh" as const,
@@ -14,7 +14,7 @@ export const siteConfig = {
   defaultDescription:
     "МЕТМА ООД произвежда механизми, модули и детайли за мебелната промишленост в Пазарджик. Серийно производство, наличности и поръчки по заявка.",
   ogImage: productImageUrl("/images/products/meh8.jpg"),
-  logo: "/images/logo.png",
+  logo: siteAssetUrl("/images/logo.png"),
   phone: "+359 (0) 34 443 888",
   phoneHref: "tel:+35934443888",
   phoneE164: "+35934443888",

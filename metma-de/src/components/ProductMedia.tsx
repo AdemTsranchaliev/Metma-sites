@@ -43,7 +43,6 @@ export function ProductMedia({ name, image, videoUrl }: Props) {
             quality={85}
             className="object-contain p-5 md:p-8"
             sizes="(max-width:1024px) 90vw, 520px"
-            unoptimized={image.startsWith("http") || image.endsWith(".png")}
           />
         )}
         {active === "photo" ? (
@@ -74,7 +73,6 @@ export function ProductMedia({ name, image, videoUrl }: Props) {
             fill
             className="object-contain p-1.5"
             sizes="72px"
-            unoptimized={image.startsWith("http") || image.endsWith(".png")}
           />
         </button>
         <button
@@ -90,7 +88,6 @@ export function ProductMedia({ name, image, videoUrl }: Props) {
             fill
             className="object-contain p-1.5 opacity-80"
             sizes="72px"
-            unoptimized={image.startsWith("http") || image.endsWith(".png")}
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/25 text-white">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--metma-rose)]">

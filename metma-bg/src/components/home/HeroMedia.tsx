@@ -7,6 +7,7 @@ import {
   heroMediaStyle,
   type HeroFrame,
 } from "@/lib/hero-frame";
+import { mediaSrcSet, optimizeMediaUrl, siteAssetUrl } from "@/lib/media";
 
 const mediaClass = "absolute inset-0 h-full w-full transition-opacity duration-500";
 const CACHE_KEY = "metma-hero-frame";
@@ -80,8 +81,20 @@ export function HeroMedia() {
     opacity: ready ? 1 : 0,
   };
 
+  const poster = siteAssetUrl("/videos/egg-dye-explosion.jpg");
+  const videoSrc = siteAssetUrl("/videos/egg-dye-explosion.mp4");
+
   if (reduced) {
-    return <img src="/videos/egg-dye-explosion.jpg" alt="" className={mediaClass} style={style} />;
+    return (
+      <img
+        src={optimizeMediaUrl(poster, { width: 1600 })}
+        srcSet={mediaSrcSet(poster, [640, 960, 1280, 1600])}
+        sizes="100vw"
+        alt=""
+        className={mediaClass}
+        style={style}
+      />
+    );
   }
 
   return (
@@ -92,10 +105,10 @@ export function HeroMedia() {
       muted
       loop
       playsInline
-      poster="/videos/egg-dye-explosion.jpg"
+      poster={poster}
       aria-hidden
     >
-      <source src="/videos/egg-dye-explosion.mp4" type="video/mp4" />
+      <source src={videoSrc} type="video/mp4" />
     </video>
   );
 }

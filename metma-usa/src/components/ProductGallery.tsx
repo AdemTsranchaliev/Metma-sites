@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MediaImg } from "@/components/MediaImg";
 
 function shotLabel(index: number, total: number) {
   if (total === 2 && index === 0) return "Front";
@@ -28,7 +29,14 @@ export function ProductGallery({
         className="relative overflow-hidden rounded-[1.6rem] shadow-[0_18px_40px_-28px_rgba(12,35,64,0.55)] ring-1 ring-black/5"
         style={{ background }}
       >
-        <img src={current} alt={name} className="aspect-square w-full object-contain p-6 sm:p-10" />
+        <MediaImg
+          src={current}
+          alt={name}
+          className="aspect-square w-full object-contain p-6 sm:p-10"
+          sizes="(max-width:1024px) 100vw, 50vw"
+          widths={[480, 720, 960, 1200]}
+          loading="eager"
+        />
         {safe.length > 1 ? (
           <p className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[0.68rem] font-bold tracking-[0.14em] text-[var(--usa-navy)] uppercase">
             {shotLabel(active, safe.length)}
@@ -51,7 +59,7 @@ export function ProductGallery({
                 }`}
                 style={{ background }}
               >
-                <img src={src} alt="" className="h-16 w-16 object-contain sm:h-20 sm:w-20" />
+                <MediaImg src={src} alt="" className="h-16 w-16 object-contain sm:h-20 sm:w-20" sizes="80px" widths={[80, 160]} />
                 <span className="block pb-1 text-center text-[0.65rem] font-bold tracking-[0.12em] text-[var(--usa-navy)] uppercase">
                   {shotLabel(index, safe.length)}
                 </span>

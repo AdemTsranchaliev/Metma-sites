@@ -224,7 +224,6 @@ export function HomeBrands({ products }: { products: HomeBrandProduct[] }) {
                       fill
                       className="object-contain p-3"
                       sizes="(min-width: 640px) 240px, 45vw"
-                      unoptimized={product.image.endsWith(".png")}
                     />
                   </span>
                   <span className="block bg-white px-3 py-2.5 text-center text-[0.7rem] font-bold uppercase leading-snug tracking-wide text-[var(--metma-ink)] sm:text-left sm:text-xs">

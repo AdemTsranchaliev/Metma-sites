@@ -43,10 +43,6 @@ export function ProductGrid({
                 quality={80}
                 className="object-contain p-5 transition duration-500 group-hover:scale-[1.03] sm:p-6"
                 sizes="(max-width:768px) 45vw, 25vw"
-                unoptimized={
-                  product.image.startsWith("http") ||
-                  product.image.endsWith(".png")
-                }
               />
             </div>
             <p className="mt-3 flex items-center gap-2 text-[0.68rem] text-[var(--metma-mute)]">

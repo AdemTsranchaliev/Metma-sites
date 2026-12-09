@@ -25,30 +25,25 @@ const remotePatterns = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    loader: "custom",
+    loaderFile: "./imageLoader.ts",
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [96, 128, 256, 384],
+    remotePatterns,
+  },
   ...(isGithubPages
     ? {
         output: "export" as const,
         basePath,
         assetPrefix: basePath,
         trailingSlash: true,
-        images: {
-          unoptimized: true,
-          loader: "custom",
-          loaderFile: "./imageLoader.ts",
-          remotePatterns,
-        },
         env: {
           NEXT_PUBLIC_BASE_PATH: basePath,
         },
       }
-    : {
-        images: {
-          formats: ["image/avif", "image/webp"],
-          deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-          imageSizes: [96, 128, 256, 384],
-          remotePatterns,
-        },
-      }),
+    : {}),
 };
 
 export default nextConfig;
