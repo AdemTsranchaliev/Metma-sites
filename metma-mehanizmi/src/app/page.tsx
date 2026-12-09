@@ -278,7 +278,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-3">
+          <div className="mt-10 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-2">
             {posts.map((post, index) => (
               <Link
                 key={post.slug}
@@ -294,11 +294,11 @@ export default function Home() {
                   src={post.image}
                   alt=""
                   fill
-                  sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+                  sizes={index === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                   className="object-cover transition duration-700 group-hover:scale-[1.05]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#0f0d0c] via-[#0f0d0c]/45 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-6">
+                <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-6 md:max-w-xl">
                   <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
                     {post.categoryLabel}
                   </span>

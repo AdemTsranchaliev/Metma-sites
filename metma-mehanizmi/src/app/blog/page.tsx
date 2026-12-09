@@ -41,15 +41,15 @@ export default function BlogPage() {
           </p>
         </header>
 
-        <div className="mt-12 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-2">
           {posts.map((post, index) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
               className={`group relative isolate overflow-hidden bg-[#1c1917] ${
                 index === 0
-                  ? "min-h-[22rem] sm:min-h-[26rem] md:col-span-2 md:row-span-2 md:min-h-full"
-                  : "min-h-[18rem] sm:min-h-[20rem]"
+                  ? "min-h-[22rem] sm:min-h-[26rem] md:col-span-2 md:min-h-[30rem]"
+                  : "min-h-[18rem] sm:min-h-[22rem]"
               }`}
             >
               <Image
@@ -57,11 +57,11 @@ export default function BlogPage() {
                 alt={post.title}
                 fill
                 priority={index === 0}
-                sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+                sizes={index === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                 className="object-cover transition duration-700 group-hover:scale-[1.05]"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-[#0f0d0c] via-[#0f0d0c]/50 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-7">
+              <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-7 md:max-w-xl">
                 <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
                   {post.categoryLabel} · {post.dateLabel}
                 </span>
