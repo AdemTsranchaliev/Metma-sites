@@ -8,6 +8,7 @@ import { EggIcon } from "@/components/easter/EasterMotifs";
 import { getMessages } from "@/i18n/messages";
 import { getStatic } from "@/i18n/static";
 import { localePath } from "@/lib/i18n";
+import { brandDestinationHref, vesacheProductsHref } from "@/lib/sister-brands";
 
 type BrandProduct = {
   name: string;
@@ -147,38 +148,57 @@ export function HomeBrands({ products }: { products: HomeBrandProduct[] }) {
             {orderedBrands.map((brand) => {
               const selected = brand.id === active.id;
               const main = brand.id === "metma";
+              const away = vesacheProductsHref(brand.id);
+              const circle = (
+                <span
+                  className={`relative block overflow-hidden rounded-full bg-white shadow-sm transition duration-300 ${
+                    main
+                      ? "h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
+                      : "h-16 w-16 sm:h-20 sm:w-20"
+                  }`}
+                  style={{
+                    outline: selected ? `3px solid ${brand.ink}` : "3px solid transparent",
+                    outlineOffset: 4,
+                    transform: selected ? "scale(1.06)" : undefined,
+                  }}
+                >
+                  <Image
+                    src={brand.logo}
+                    alt=""
+                    fill
+                    className="object-contain p-2"
+                    sizes="96px"
+                  />
+                </span>
+              );
+              const caption = (
+                <span
+                  className="max-w-[5.5rem] text-center text-[0.68rem] font-bold uppercase leading-tight tracking-[0.06em] sm:max-w-none sm:text-xs sm:tracking-[0.12em]"
+                  style={{ color: main || selected ? brand.ink : "rgba(23,23,23,0.45)" }}
+                >
+                  {main ? brandsCopy.main : brand.name}
+                </span>
+              );
+              if (away) {
+                return (
+                  <a key={brand.id} href={away} aria-label={brand.name} className="flex flex-col items-center gap-2">
+                    {circle}
+                    {caption}
+                  </a>
+                );
+              }
               return (
                 <div key={brand.id} className="flex flex-col items-center gap-2">
                   <button
                     type="button"
                     aria-pressed={selected}
-                    aria-label={main ? brandsCopy.mainAria : brand.name}
+                    aria-label={brandsCopy.mainAria}
                     onClick={() => setActiveId(brand.id)}
-                    className={`relative overflow-hidden rounded-full bg-white shadow-sm transition duration-300 ${
-                      main
-                        ? "h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24"
-                        : "h-16 w-16 sm:h-20 sm:w-20"
-                    }`}
-                    style={{
-                      outline: selected ? `3px solid ${brand.ink}` : "3px solid transparent",
-                      outlineOffset: 4,
-                      transform: selected ? "scale(1.06)" : undefined,
-                    }}
+                    className="rounded-full"
                   >
-                    <Image
-                      src={brand.logo}
-                      alt=""
-                      fill
-                      className="object-contain p-2"
-                      sizes="96px"
-                    />
+                    {circle}
                   </button>
-                  <span
-                    className="max-w-[5.5rem] text-center text-[0.68rem] font-bold uppercase leading-tight tracking-[0.06em] sm:max-w-none sm:text-xs sm:tracking-[0.12em]"
-                    style={{ color: main || selected ? brand.ink : "rgba(23,23,23,0.45)" }}
-                  >
-                    {main ? brandsCopy.main : brand.name}
-                  </span>
+                  {caption}
                 </div>
               );
             })}
@@ -208,7 +228,7 @@ export function HomeBrands({ products }: { products: HomeBrandProduct[] }) {
             <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[var(--metma-ink)]/80 sm:text-base sm:leading-8 lg:mx-0">
               {brandsCopy[active.id as "vesache" | "ino" | "pet" | "metma"].text}
             </p>
-            <Link href={localePath(locale, `/marki/${active.id}`)} className="btn-metma mt-6 inline-flex" style={{ background: active.ink }}>
+            <Link href={brandDestinationHref(active.id, locale)} className="btn-metma mt-6 inline-flex" style={{ background: active.ink }}>
               {copy.home.brandsCta}
             </Link>
           </div>

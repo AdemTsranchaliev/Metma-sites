@@ -17,6 +17,7 @@ import {
 import { getMessages } from "@/i18n/messages";
 import { getStatic } from "@/i18n/static";
 import { localePath, parseLocale } from "@/lib/i18n";
+import { brandDestinationHref } from "@/lib/sister-brands";
 import { optimizeVideoUrl } from "@/lib/media";
 import { breadcrumbJsonLd, itemListJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -150,7 +151,7 @@ export default async function ProductSlugPage({ params }: Props) {
             {product.name}
           </h1>
           {brand ? (
-            <Link href={localePath(locale, `/marki/${brand.id}`)} className="relative hidden h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white sm:block" aria-label={brand.name}>
+            <Link href={brandDestinationHref(brand.id, locale)} className="relative hidden h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white sm:block" aria-label={brand.name}>
               <Image src={brand.logo} alt="" fill className="object-contain p-1.5" sizes="64px" />
             </Link>
           ) : null}
@@ -182,7 +183,7 @@ export default async function ProductSlugPage({ params }: Props) {
             <div className="lg:pt-4">
               <p className="text-sm text-[var(--metma-mute)]">
                 {brand ? (
-                  <Link href={localePath(locale, `/marki/${brand.id}`)} style={{ color: brand.ink }}>
+                  <Link href={brandDestinationHref(brand.id, locale)} style={{ color: brand.ink }}>
                     {brand.name}
                   </Link>
                 ) : null}

@@ -7,6 +7,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { brands } from "@/data/brands";
 import { getStatic } from "@/i18n/static";
 import { localePath } from "@/lib/i18n";
+import { vesacheProductsHref } from "@/lib/sister-brands";
 
 type Props = {
   active: string;
@@ -28,18 +29,21 @@ export function BrandSwitch({ active, onSelect, links = false }: Props) {
       >
         <span className="text-[0.62rem] font-semibold leading-none tracking-tight">{all}</span>
       </BrandControl>
-      {brands.map((brand) => (
+      {brands.map((brand) => {
+        const away = vesacheProductsHref(brand.id);
+        return (
         <BrandControl
           key={brand.id}
           label={brand.name}
           selected={active === brand.id}
           ink={brand.ink}
-          href={links ? localePath(locale, `/marki/${brand.id}`) : undefined}
-          onSelect={onSelect ? () => onSelect(brand.id) : undefined}
+          href={away ?? (links ? localePath(locale, `/marki/${brand.id}`) : undefined)}
+          onSelect={!away && onSelect ? () => onSelect(brand.id) : undefined}
         >
           <Image src={brand.logo} alt="" fill className="object-contain p-1.5" sizes="56px" />
         </BrandControl>
-      ))}
+        );
+      })}
     </div>
   );
 }

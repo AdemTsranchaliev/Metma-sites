@@ -10,6 +10,7 @@ import { getStatic } from "@/i18n/static";
 import { Flag } from "@/components/Flag";
 import { localeMeta, localePath, locales, stripLocale } from "@/lib/i18n";
 import { brands } from "@/data/brands";
+import { brandProductsHref } from "@/lib/sister-brands";
 import { menuContact } from "@/data/menu";
 
 const menuBrands = [
@@ -120,7 +121,7 @@ export function Header() {
                         {menuBrands.map((brand) => (
                           <Link
                             key={brand.id}
-                            href={`${localePath(locale, "/produkti")}?marka=${brand.id}`}
+                            href={brandProductsHref(brand.id, locale)}
                             className="flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-center transition hover:bg-[var(--metma-sand)]"
                           >
                             <span className="relative block h-11 w-11 overflow-hidden rounded-full bg-white ring-1 ring-black/10">
@@ -358,7 +359,7 @@ export function Header() {
                         {menuBrands.map((brand) => (
                           <Link
                             key={brand.id}
-                            href={`${localePath(locale, "/produkti")}?marka=${brand.id}`}
+                            href={brandProductsHref(brand.id, locale)}
                             onClick={() => setOpen(false)}
                             className="flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-center"
                           >

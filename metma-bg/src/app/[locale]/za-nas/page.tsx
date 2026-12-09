@@ -12,6 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getMessages } from "@/i18n/messages";
 import { getStatic } from "@/i18n/static";
 import { localePath, parseLocale } from "@/lib/i18n";
+import { brandDestinationHref } from "@/lib/sister-brands";
 import { siteConfig } from "@/lib/site";
 
 export async function generateMetadata({
@@ -332,7 +333,7 @@ export default async function AboutPage({
             {brands.map((brand, index) => (
               <Reveal key={brand.id} delayMs={index * 40}>
                 <Link
-                  href={localePath(locale, `/marki/${brand.id}`)}
+                  href={brandDestinationHref(brand.id, locale)}
                   className="group flex h-full min-h-40 flex-col justify-between rounded-[1.4rem] p-5 transition duration-300 hover:-translate-y-1 sm:p-6"
                   style={{ background: brand.wash, color: "#171717" }}
                 >

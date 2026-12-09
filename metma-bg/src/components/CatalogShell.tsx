@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { brands, isBrandId } from "@/data/brands";
+import { vesacheProductsHref } from "@/lib/sister-brands";
 import type { Product } from "@/data/home";
 import { BrandSwitch } from "@/components/BrandSwitch";
 import { ProductCatalog } from "@/components/ProductCatalog";
@@ -11,6 +12,11 @@ function BrandFromQuery({ onBrand }: { onBrand: (id: string) => void }) {
   const marka = useSearchParams().get("marka");
 
   useEffect(() => {
+    const away = vesacheProductsHref(marka ?? "");
+    if (away) {
+      window.location.replace(away);
+      return;
+    }
     onBrand(isBrandId(marka ?? undefined) ? marka! : "all");
   }, [marka, onBrand]);
 
@@ -47,6 +53,11 @@ export function CatalogShell({
   }, [wash]);
 
   function selectBrand(id: string) {
+    const away = vesacheProductsHref(id);
+    if (away) {
+      window.location.assign(away);
+      return;
+    }
     setBrand(id);
     const next = id === "all" ? pathname : `${pathname}?marka=${id}`;
     router.replace(next, { scroll: false });

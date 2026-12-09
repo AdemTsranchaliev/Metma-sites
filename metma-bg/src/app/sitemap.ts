@@ -20,11 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }[] = [
     { path: "/", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/produkti", changeFrequency: "weekly" as const, priority: 0.9 },
-    ...brands.map((brand) => ({
-      path: `/marki/${brand.id}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...brands
+      .filter((brand) => brand.id === "metma")
+      .map((brand) => ({
+        path: `/marki/${brand.id}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.7 },
     { path: "/za-nas", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/deklaratsii", changeFrequency: "yearly" as const, priority: 0.4 },

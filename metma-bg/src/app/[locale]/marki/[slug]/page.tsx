@@ -10,6 +10,7 @@ import { getMessages } from "@/i18n/messages";
 import { getProducts } from "@/lib/catalog";
 import { getStatic } from "@/i18n/static";
 import { localePath, parseLocale } from "@/lib/i18n";
+import { brandProductsHref, vesacheProductsHref } from "@/lib/sister-brands";
 import { absoluteUrl, breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -46,6 +47,18 @@ export default async function BrandPage({ params }: Props) {
   const locale = parseLocale(raw);
   const brand = getBrand(slug);
   if (!brand) notFound();
+  const away = vesacheProductsHref(brand.id);
+  if (away) {
+    return (
+      <section className="container-metma py-24 text-center">
+        <meta httpEquiv="refresh" content={`0;url=${away}`} />
+        <p className="text-sm text-[var(--metma-mute)]">Продуктите на {brand.name} са в сайта на Весаче.</p>
+        <a href={away} className="btn-metma mt-6 inline-flex">
+          Към продуктите
+        </a>
+      </section>
+    );
+  }
   const copy = getStatic(locale).brands[brand.id as "vesache" | "ino" | "pet" | "metma"];
   const toProducts = getStatic(locale).products.toProducts;
 
@@ -87,7 +100,7 @@ export default async function BrandPage({ params }: Props) {
             {brand.since} · {copy.tag}
           </p>
           <p className="mt-2 max-w-md text-sm leading-6 text-[var(--metma-ink)]/75">{copy.text}</p>
-          <Link href={`${localePath(locale, "/produkti")}?marka=${brand.id}`} className="mt-5 inline-flex text-sm font-semibold" style={{ color: brand.ink }}>
+          <Link href={brandProductsHref(brand.id, locale)} className="mt-5 inline-flex text-sm font-semibold" style={{ color: brand.ink }}>
             {toProducts}
           </Link>
         </div>
