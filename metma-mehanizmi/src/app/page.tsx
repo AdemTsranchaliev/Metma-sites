@@ -96,35 +96,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/home-strip-warehouse.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="home-parallax-media object-cover object-center scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0f0d0c]/88 via-[#0f0d0c]/62 to-[#0f0d0c]/45" />
-        </div>
-        <div className="relative z-10 mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <div className="home-reveal">
-            <p className="eyebrow text-white/50">Производство</p>
-            <p className="mt-4 max-w-xl text-[clamp(1.7rem,4vw,2.8rem)] font-semibold leading-[1.12] tracking-tight text-white">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+          <div className="home-reveal order-2 lg:order-1">
+            <p className="eyebrow">Производство</p>
+            <h2 className="mt-3 max-w-xl text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-[1.12] tracking-tight text-ink">
               Склад и серийно производство — готови за поръчка.
-            </p>
-          </div>
-          <div className="home-reveal flex flex-col gap-4 sm:items-start lg:items-end lg:text-right" style={{ animationDelay: "80ms" }}>
-            <p className="max-w-sm text-sm leading-6 text-white/65">
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
               Метални механизми, рамки и детайли за мека мебел. Директно от Пазарджик.
             </p>
             <Link
               href="/produkti"
-              className="inline-flex min-h-11 items-center gap-2 border-b border-brand pb-1 text-sm text-white transition hover:text-brand"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand transition hover:text-brand-deep"
             >
               Виж каталога
               <IconArrow className="h-4 w-4" />
             </Link>
+          </div>
+          <div className="home-reveal relative order-1 aspect-[16/10] overflow-hidden bg-[#1a1816] lg:order-2 lg:aspect-[5/4]" style={{ animationDelay: "80ms" }}>
+            <Image
+              src="/images/home-strip-warehouse.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="object-cover object-center"
+            />
           </div>
         </div>
       </section>
