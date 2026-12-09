@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { IconArrow } from "@/components/icons";
+import { PageHead } from "@/components/PageHead";
 import { posts } from "@/data/blog";
 import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -13,77 +14,90 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BlogPage() {
-  return (
-    <div className="bg-[#12100e] text-white">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <JsonLd
-          data={[
-            breadcrumbJsonLd([
-              { name: "Начало", path: "/" },
-              { name: "Блог", path: "/blog" },
-            ]),
-            itemListJsonLd(
-              "Блог",
-              posts.map((post) => ({
-                name: post.title,
-                path: `/blog/${post.slug}`,
-              })),
-            ),
-          ]}
-        />
-        <header className="grid items-end gap-6 border-b border-white/12 pb-8 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <p className="eyebrow text-white/45">Материали</p>
-            <h1 className="display mt-3 text-[clamp(3rem,6vw,5.4rem)]">Блог</h1>
-          </div>
-          <p className="max-w-md text-lg leading-8 text-white/60 lg:justify-self-end lg:pb-1">
-            Кратки бележки за механизми, рамки и дървени дисплеи.
-          </p>
-        </header>
+  const [lead, ...rest] = posts;
 
-        <div className="mt-12 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-2">
-          {posts.map((post, index) => (
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Начало", path: "/" },
+            { name: "Блог", path: "/blog" },
+          ]),
+          itemListJsonLd(
+            "Блог",
+            posts.map((post) => ({
+              name: post.title,
+              path: `/blog/${post.slug}`,
+            })),
+          ),
+        ]}
+      />
+      <PageHead
+        eyebrow="Материали"
+        title="Блог"
+        lede="Кратки бележки за механизми, рамки и дървени дисплеи."
+      />
+
+      {lead ? (
+        <Link
+          href={`/blog/${lead.slug}`}
+          className="group mt-12 grid overflow-hidden border border-line bg-foam lg:grid-cols-2"
+        >
+          <div className="relative aspect-[16/11] overflow-hidden bg-[#1a1816] lg:aspect-auto lg:min-h-[28rem]">
+            <Image
+              src={lead.image}
+              alt={lead.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover transition duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
+            <p className="eyebrow">
+              {lead.categoryLabel} · {lead.dateLabel}
+            </p>
+            <h2 className="mt-4 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.1] tracking-tight group-hover:text-brand">
+              {lead.title}
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-muted sm:text-lg">{lead.excerpt}</p>
+            <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+              Прочети
+              <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </Link>
+      ) : null}
+
+      {rest.length > 0 ? (
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {rest.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className={`group relative isolate overflow-hidden bg-[#1c1917] ${
-                index === 0
-                  ? "min-h-[22rem] sm:min-h-[26rem] md:col-span-2 md:min-h-[30rem]"
-                  : "min-h-[18rem] sm:min-h-[22rem]"
-              }`}
+              className="group grid overflow-hidden border border-line bg-foam sm:grid-cols-[0.95fr_1.05fr]"
             >
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                priority={index === 0}
-                sizes={index === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-                className="object-cover transition duration-700 group-hover:scale-[1.05]"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-[#0f0d0c] via-[#0f0d0c]/50 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-7 md:max-w-xl">
-                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
-                  {post.categoryLabel} · {post.dateLabel}
-                </span>
-                <span
-                  className={`mt-3 font-semibold leading-tight ${
-                    index === 0 ? "text-[clamp(1.6rem,3.2vw,2.5rem)]" : "text-xl"
-                  }`}
-                >
+              <div className="relative aspect-[16/11] overflow-hidden bg-mist sm:aspect-auto sm:min-h-[12rem]">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-col justify-center px-5 py-5 sm:px-6">
+                <p className="eyebrow">{post.categoryLabel}</p>
+                <h2 className="mt-2 text-lg font-semibold leading-snug group-hover:text-brand sm:text-xl">
                   {post.title}
-                </span>
-                <span className="mt-2 line-clamp-2 max-w-md text-sm leading-6 text-white/65">
-                  {post.excerpt}
-                </span>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-brand">
-                  Прочети
-                  <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                </span>
-              </span>
+                </h2>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{post.excerpt}</p>
+              </div>
             </Link>
           ))}
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }

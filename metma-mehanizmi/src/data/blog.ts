@@ -61,7 +61,7 @@ const catalog: Post[] = [
     excerpt: "Кенди, ИНО и кутии за вино.",
     date: "2026-08-28",
     dateLabel: "28 август 2026",
-    image: "/images/products/displey-kendi.jpg",
+    image: "/images/products/darven-displey-ino.jpg",
     cover: true,
     categoryHref: "/produkti/kategoria/displays",
     categoryLabel: "Дървени дисплеи",
