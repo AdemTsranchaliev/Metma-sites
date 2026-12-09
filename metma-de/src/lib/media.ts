@@ -1,26 +1,29 @@
-/**
- * Cloudinary delivery URL: auto WebP/AVIF + quality + max width.
- * No SDK needed on the storefront.
- */
+const R2_HOST = "media.metma-bg.com";
+
+function optimizeR2Url(url: string, width: number) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== R2_HOST) return null;
+    if (parsed.pathname.startsWith("/cdn-cgi/image/")) return url;
+    const ext = parsed.pathname.split(".").pop()?.toLowerCase() ?? "";
+    if (["svg", "mp4", "webm", "mov", "m4v", "pdf"].includes(ext)) return url;
+    const path = parsed.pathname.replace(/^\//, "");
+    return `${parsed.origin}/cdn-cgi/image/width=${width},quality=85,format=auto,fit=scale-down/${path}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Delivery URL on media.metma-bg.com: auto format + quality + max width. */
 export function optimizeMediaUrl(
   url: string,
   opts?: { width?: number },
 ): string {
-  if (!url || !url.includes("res.cloudinary.com") || !url.includes("/upload/")) {
-    return url;
-  }
-  if (url.includes("/video/upload/")) return url;
-  if (/\/upload\/[^/]*f_auto/.test(url)) return url;
-  const width = opts?.width ?? 1200;
-  return url.replace(
-    "/upload/",
-    `/upload/f_auto,q_auto:good,c_limit,w_${width}/`,
-  );
+  if (!url) return url;
+  return optimizeR2Url(url, opts?.width ?? 1200) ?? url;
 }
 
-/** Smaller MP4 for the product player. Leaves photos and non-Cloudinary files alone. */
+/** Product videos are served as the file stored in R2. */
 export function optimizeVideoUrl(url: string): string {
-  if (!url.includes("res.cloudinary.com") || !url.includes("/video/upload/")) return url;
-  if (/\/video\/upload\/[^/]*q_auto/.test(url)) return url;
-  return url.replace("/video/upload/", "/video/upload/f_mp4,q_auto:good,c_limit,w_960/");
+  return url;
 }

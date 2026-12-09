@@ -1,3 +1,5 @@
+import { productImageUrl } from "@/lib/media";
+
 export type Post = {
   slug: string;
   title: string;
@@ -12,7 +14,7 @@ export type Post = {
   products: string[];
 };
 
-export const posts: Post[] = [
+const catalog: Post[] = [
   {
     slug: "mehanizmi-za-povdigane-na-matrak",
     title: "Повдигане на матрак",
@@ -74,6 +76,11 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts: Post[] = catalog.map((post) => ({
+  ...post,
+  image: productImageUrl(post.image),
+}));
 
 export function getPost(slug: string) {
   return posts.find((post) => post.slug === slug);

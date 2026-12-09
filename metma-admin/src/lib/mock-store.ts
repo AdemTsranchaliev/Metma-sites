@@ -46,6 +46,7 @@ function seed(): Store {
     Bg: emptyBucket("Bg"),
     De: emptyBucket("De"),
     Usa: emptyBucket("Usa"),
+    Meh: emptyBucket("Meh"),
   };
 }
 
@@ -79,6 +80,7 @@ function read(): Store {
       Bg: normalizeBucket("Bg", parsed.Bg),
       De: normalizeBucket("De", parsed.De),
       Usa: normalizeBucket("Usa", parsed.Usa),
+      Meh: normalizeBucket("Meh", parsed.Meh),
     };
   } catch {
     const s = seed();

@@ -1,9 +1,10 @@
-export type SiteCode = "Bg" | "De" | "Usa";
+export type SiteCode = "Bg" | "De" | "Usa" | "Meh";
 
 export const SITE_OPTIONS: { code: SiteCode; label: string }[] = [
   { code: "De", label: "Германия (DE)" },
   { code: "Bg", label: "България (BG)" },
   { code: "Usa", label: "САЩ (USA)" },
+  { code: "Meh", label: "Механизми" },
 ];
 
 export const COOKIE_SITE = "metma-admin-site";
@@ -12,13 +13,22 @@ const LOCAL_ORIGINS: Record<SiteCode, string> = {
   De: "http://localhost:3001",
   Bg: "http://localhost:3000",
   Usa: "http://localhost:3002",
+  Meh: "http://localhost:3020",
 };
 
 const LIVE_ORIGINS: Record<SiteCode, string> = {
   De: "https://metma-de.com",
   Bg: "https://metma-bg.com",
   Usa: "https://metma-usa.com",
+  Meh: "https://metma-bg.com/mehanizmi",
 };
+
+function siteEnvUrl(site: SiteCode) {
+  if (site === "De") return process.env.NEXT_PUBLIC_SITE_DE_URL;
+  if (site === "Bg") return process.env.NEXT_PUBLIC_SITE_BG_URL;
+  if (site === "Usa") return process.env.NEXT_PUBLIC_SITE_USA_URL;
+  return process.env.NEXT_PUBLIC_SITE_MEH_URL;
+}
 
 /** True when admin runs on localhost / 127.0.0.1 */
 export function isLocalRuntime() {
@@ -40,12 +50,7 @@ export function siteLocalOrigin(site: SiteCode) {
  * - deployed → live domain (or NEXT_PUBLIC_SITE_*_URL override)
  */
 export function sitePublicOrigin(site: SiteCode) {
-  const envKey =
-    site === "De"
-      ? process.env.NEXT_PUBLIC_SITE_DE_URL
-      : site === "Bg"
-        ? process.env.NEXT_PUBLIC_SITE_BG_URL
-        : process.env.NEXT_PUBLIC_SITE_USA_URL;
+  const envKey = siteEnvUrl(site);
 
   if (envKey?.trim()) {
     return envKey.replace(/\/$/, "");
@@ -60,18 +65,14 @@ export function sitePublicOrigin(site: SiteCode) {
  */
 export function productPublicUrl(site: SiteCode, productSlug: string) {
   const slug = productSlug.replace(/^\/+|\/+$/g, "");
-  return `${sitePublicOrigin(site)}/${slug}/`;
+  const origin = sitePublicOrigin(site);
+  if (site === "Meh") return `${origin}/produkti/${slug}/`;
+  return `${origin}/${slug}/`;
 }
 
 /** Printed QR codes always use the live domain, even when the admin runs locally. */
 export function siteLiveOrigin(site: SiteCode) {
-  const envKey =
-    site === "De"
-      ? process.env.NEXT_PUBLIC_SITE_DE_URL
-      : site === "Bg"
-        ? process.env.NEXT_PUBLIC_SITE_BG_URL
-        : process.env.NEXT_PUBLIC_SITE_USA_URL;
-
+  const envKey = siteEnvUrl(site);
   if (envKey?.trim()) return envKey.replace(/\/$/, "");
   return LIVE_ORIGINS[site];
 }

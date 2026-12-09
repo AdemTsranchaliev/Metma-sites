@@ -1,3 +1,5 @@
+import { productImageUrl } from "@/lib/media";
+
 export type CategoryId =
   | "mechanisms"
   | "frame"
@@ -26,7 +28,7 @@ export const categories: {
   { id: "springs", name: "Пружини", summary: "Пружини за механизми." },
 ];
 
-export const products: Product[] = [
+const catalog: Product[] = [
   {
     slug: "mehanizam-za-podmatrak-golyam-3-ka",
     title: "Механизъм за подматрак голям 3-КА",
@@ -328,6 +330,11 @@ export const products: Product[] = [
     images: ["/images/products/pruzhini-za-mehanizmi.jpg"],
   },
 ];
+
+export const products: Product[] = catalog.map((product) => ({
+  ...product,
+  images: product.images.map(productImageUrl),
+}));
 
 export const featuredSlugs = [
   "velikdenska-postavka-za-8-yaytsa",

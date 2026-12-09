@@ -1,4 +1,4 @@
-export type SiteCode = "Bg" | "De" | "Usa";
+export type SiteCode = "Bg" | "De" | "Usa" | "Meh";
 
 /** Category slug used on the public site (/produkte/[slug]) */
 export type ProductCategorySlug = string;
@@ -33,6 +33,19 @@ export const USA_PRODUCT_CATEGORIES: Omit<
   { name: "Children kits", slug: "children", description: "Character kits for children", sortOrder: 2, isActive: true },
   { name: "Display", slug: "display", description: "Retail display", sortOrder: 3, isActive: true },
   { name: "Egg decoration", slug: "decoration", description: "Stamps, wraps, pens and stickers", sortOrder: 4, isActive: true },
+];
+
+/** Furniture mechanisms catalog (metma.bg /mehanizmi) */
+export const MEH_PRODUCT_CATEGORIES: Omit<
+  ProductCategory,
+  "id" | "siteId"
+>[] = [
+  { name: "Механизми", slug: "mechanisms", description: "Повдигане и подматрачни системи", sortOrder: 1, isActive: true },
+  { name: "Рамкови механизми", slug: "frame", description: "Рамки за фотьойли и кухня", sortOrder: 2, isActive: true },
+  { name: "Детайли", slug: "parts", description: "Планки, панти, колела", sortOrder: 3, isActive: true },
+  { name: "Дървени дисплеи", slug: "displays", description: "Дисплеи и кутии за вино", sortOrder: 4, isActive: true },
+  { name: "Автоматни детайли", slug: "auto", description: "Гайки и дистанционери", sortOrder: 5, isActive: true },
+  { name: "Пружини", slug: "springs", description: "Пружини за механизми", sortOrder: 6, isActive: true },
 ];
 
 /** Default DE categories — also used as seed */

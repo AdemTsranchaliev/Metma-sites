@@ -8,7 +8,7 @@ import type {
   Site,
   SiteCode,
 } from "./types";
-import { DEFAULT_PRODUCT_CATEGORIES } from "./types";
+import { DEFAULT_PRODUCT_CATEGORIES, MEH_PRODUCT_CATEGORIES } from "./types";
 import { productPublicUrl } from "./sites";
 
 export const MOCK_SITES: (Site & { code: SiteCode })[] = [
@@ -36,6 +36,14 @@ export const MOCK_SITES: (Site & { code: SiteCode })[] = [
     defaultLocale: "en-US",
     isActive: true,
   },
+  {
+    id: "11111111-1111-1111-1111-111111111104",
+    code: "Meh",
+    name: "МЕТМА Механизми",
+    domain: "metma-bg.com/mehanizmi",
+    defaultLocale: "bg-BG",
+    isActive: true,
+  },
 ];
 
 const siteId = (code: SiteCode) =>
@@ -43,7 +51,8 @@ const siteId = (code: SiteCode) =>
 
 export function mockCategories(siteCode: SiteCode): ProductCategory[] {
   const sid = siteId(siteCode);
-  return DEFAULT_PRODUCT_CATEGORIES.map((c, i) => ({
+  const source = siteCode === "Meh" ? MEH_PRODUCT_CATEGORIES : DEFAULT_PRODUCT_CATEGORIES;
+  return source.map((c, i) => ({
     id: `cat-${siteCode.toLowerCase()}-${c.slug}`,
     siteId: sid,
     ...c,
@@ -275,6 +284,7 @@ const SITE_PRODUCTS: Omit<Product, "siteId">[] = [
 ];
 
 export function mockProducts(siteCode: SiteCode): Product[] {
+  if (siteCode === "Meh") return [];
   const sid = siteId(siteCode);
   return SITE_PRODUCTS.map((p) => ({ ...p, siteId: sid }));
 }

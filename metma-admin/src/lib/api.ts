@@ -45,7 +45,6 @@ import {
   fbSavePage,
   fbSaveProduct,
   fbSaveQrLink,
-  fbUploadFile,
   siteIdFor,
 } from "./firebase/store";
 import type {
@@ -84,11 +83,13 @@ function normalizeSiteCode(code: Site["code"]): SiteCode | null {
   if (code === "Bg" || code === 1 || code === "1") return "Bg";
   if (code === "De" || code === 2 || code === "2") return "De";
   if (code === "Usa" || code === 3 || code === "3") return "Usa";
+  if (code === "Meh" || code === 4 || code === "4") return "Meh";
   if (typeof code === "string") {
     const c = code.toLowerCase();
     if (c === "bg") return "Bg";
     if (c === "de") return "De";
     if (c === "usa") return "Usa";
+    if (c === "meh" || c === "mehanizmi") return "Meh";
   }
   return null;
 }
@@ -676,30 +677,48 @@ export async function uploadFile(
   file: File,
   altText?: string,
 ): Promise<UploadResult> {
-  // Static GitHub Pages / Firebase: upload from the browser
-  if (useFirebase) {
-    return fbUploadFile(siteCode, file, altText);
-  }
-
-  // Local dev fallback (Cloudinary / disk via API route)
-  const form = new FormData();
-  form.append("file", file);
-  form.append("site", siteCode);
-  if (altText) form.append("altText", altText);
-
-  const response = await fetch("/api/upload", {
+  const signed = await fetch("/api/r2/sign", {
     method: "POST",
-    body: form,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      site: siteCode,
+      fileName: file.name,
+      contentType: file.type,
+      sizeBytes: file.size,
+    }),
   });
 
-  if (!response.ok) {
-    const data = (await response.json().catch(() => ({}))) as {
-      error?: string;
+  if (signed.status !== 501) {
+    if (!signed.ok) {
+      const data = (await signed.json().catch(() => ({}))) as { error?: string };
+      throw new Error(data.error ?? "Неуспешно качване");
+    }
+    const ticket = (await signed.json()) as {
+      uploadUrl: string;
+      publicUrl: string;
+      key: string;
+      contentType: string;
     };
-    throw new Error(data.error ?? "Неуспешно качване");
+    const put = await fetch(ticket.uploadUrl, {
+      method: "PUT",
+      body: file,
+      headers: { "Content-Type": ticket.contentType || file.type },
+    });
+    if (!put.ok) {
+      throw new Error("Неуспешно качване към R2");
+    }
+    return {
+      fileName: file.name,
+      contentType: file.type,
+      sizeBytes: file.size,
+      publicUrl: ticket.publicUrl,
+      altText: altText ?? null,
+      r2Key: ticket.key,
+      storagePath: ticket.key,
+    };
   }
 
-  return response.json();
+  throw new Error("Качването към R2 не е достъпно от този адрес.");
 }
 
 export async function registerMedia(

@@ -1,4 +1,5 @@
 import { collection, getDocs, orderBy, query, where, type DocumentData } from "firebase/firestore";
+import { optimizeMediaUrl } from "@/lib/media";
 import { getDb } from "./client";
 
 export type UsaProduct = {
@@ -31,9 +32,9 @@ function text(value: unknown) {
 function mapProduct(id: string, data: DocumentData): UsaProduct | null {
   if (data.isActive === false || data.site !== SITE) return null;
   const urls = Array.isArray(data.imageUrls)
-    ? data.imageUrls.map((url) => text(url)).filter(Boolean)
+    ? data.imageUrls.map((url) => optimizeMediaUrl(text(url), { width: 1200 })).filter(Boolean)
     : [];
-  const image = text(urls[0] || data.imageUrl);
+  const image = optimizeMediaUrl(text(urls[0] || data.imageUrl), { width: 1200 });
   if (!image) return null;
   return {
     id: text(data.sku) || id,

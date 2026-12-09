@@ -19,7 +19,7 @@ const remotePatterns = [
   },
   {
     protocol: "https" as const,
-    hostname: "res.cloudinary.com",
+    hostname: "media.metma-bg.com",
     pathname: "/**",
   },
 ];

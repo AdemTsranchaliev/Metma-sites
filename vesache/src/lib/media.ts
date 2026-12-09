@@ -1,14 +1,22 @@
-const TRANSFORM = /^(?:[a-z]{1,3}_[^/,]+,)*[a-z]{1,3}_[^/,]+$/;
+const R2_HOST = "media.metma-bg.com";
 
-/** Cloudinary delivery URL sized for the slot it fills. Replaces an earlier transform. */
+function optimizeR2Url(url: string, width: number, quality: number) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== R2_HOST) return null;
+    if (parsed.pathname.startsWith("/cdn-cgi/image/")) return url;
+    const ext = parsed.pathname.split(".").pop()?.toLowerCase() ?? "";
+    if (["svg", "mp4", "webm", "mov", "m4v", "pdf"].includes(ext)) return url;
+    const path = parsed.pathname.replace(/^\//, "");
+    return `${parsed.origin}/cdn-cgi/image/width=${width},quality=${quality},format=auto,fit=scale-down/${path}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Delivery URL sized for the slot it fills. */
 export function optimizeMediaUrl(url: string, opts?: { width?: number; quality?: "good" | "eco" }): string {
-  if (!url || !url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url;
-  if (url.includes("/video/upload/")) return url;
+  if (!url) return url;
   const width = opts?.width ?? 640;
-  const quality = opts?.quality ?? "good";
-  const marker = "/upload/";
-  const start = url.indexOf(marker);
-  const parts = url.slice(start + marker.length).split("/");
-  while (parts.length > 1 && TRANSFORM.test(parts[0])) parts.shift();
-  return `${url.slice(0, start)}${marker}f_auto,q_auto:${quality},c_limit,w_${width}/${parts.join("/")}`;
+  return optimizeR2Url(url, width, opts?.quality === "eco" ? 70 : 85) ?? url;
 }

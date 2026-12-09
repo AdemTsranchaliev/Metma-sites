@@ -6,7 +6,7 @@ import { getQrLinkByCode } from "@/lib/api";
 import { resolveQrDestination, type SiteCode } from "@/lib/sites";
 
 function normalizeSite(raw: string | null): SiteCode {
-  if (raw === "Bg" || raw === "Usa" || raw === "De") return raw;
+  if (raw === "Bg" || raw === "Usa" || raw === "De" || raw === "Meh") return raw;
   return "De";
 }
 

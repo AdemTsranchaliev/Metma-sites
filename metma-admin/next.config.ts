@@ -17,7 +17,8 @@ const nextConfig: NextConfig = {
           NEXT_PUBLIC_BASE_PATH: basePath,
         },
       }
-    : {
+      : {
+        output: "standalone",
         experimental: {
           proxyClientMaxBodySize: "200mb",
         },

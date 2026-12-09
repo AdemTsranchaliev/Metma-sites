@@ -9,7 +9,7 @@ const basePath = isGithubPages
 const nextConfig: NextConfig = {
   images: {
     unoptimized: isGithubPages,
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    remotePatterns: [{ protocol: "https", hostname: "media.metma-bg.com" }],
   },
   ...(isGithubPages
     ? {
