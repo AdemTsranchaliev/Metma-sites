@@ -21,8 +21,8 @@ const catalog: Post[] = [
     excerpt: "Подматрак, 45° и вариант с амортисьор.",
     date: "2026-09-12",
     dateLabel: "12 септември 2026",
-    image: "/images/products/meh8.jpg",
-    cover: false,
+    image: "/images/home-hero-lift.jpg",
+    cover: true,
     categoryHref: "/produkti/kategoria/mechanisms",
     categoryLabel: "Механизми",
     paragraphs: [
@@ -41,8 +41,8 @@ const catalog: Post[] = [
     excerpt: "Поли, Аква, Габи и кухненски ъгъл.",
     date: "2026-09-05",
     dateLabel: "5 септември 2026",
-    image: "/images/products/ram16.jpg",
-    cover: false,
+    image: "/images/home-cat-frame.jpg",
+    cover: true,
     categoryHref: "/produkti/kategoria/frame",
     categoryLabel: "Рамкови механизми",
     paragraphs: [

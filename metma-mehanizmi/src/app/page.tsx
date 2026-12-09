@@ -34,7 +34,6 @@ const categoryMood: Partial<Record<CategoryId, string>> = {
 
 export default function Home() {
   const featured = featuredProducts().slice(0, 4);
-  const [leadPost, ...otherPosts] = posts;
 
   return (
     <>
@@ -263,75 +262,62 @@ export default function Home() {
         </section>
       ) : null}
 
-      <section className="bg-paper">
+      <section className="bg-[#12100e] text-white">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Материали</p>
+              <p className="eyebrow text-white/45">Материали</p>
               <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">Блог</h2>
             </div>
-            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
+            >
               Всички
               <IconArrow className="h-4 w-4" />
             </Link>
           </div>
 
-          {leadPost ? (
-            <Link
-              href={`/blog/${leadPost.slug}`}
-              className="home-reveal group mt-10 grid overflow-hidden bg-mist sm:mt-12 lg:grid-cols-[1.35fr_1fr]"
-            >
-              <span className="relative block aspect-[16/10] lg:aspect-auto lg:min-h-[22rem]">
+          <div className="mt-10 grid gap-3 sm:mt-14 sm:gap-4 md:grid-cols-3">
+            {posts.map((post, index) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className={`home-reveal group relative isolate overflow-hidden bg-[#1c1917] ${
+                  index === 0
+                    ? "min-h-[22rem] sm:min-h-[26rem] md:col-span-2 md:min-h-[28rem]"
+                    : "min-h-[18rem] sm:min-h-[22rem]"
+                }`}
+                style={{ animationDelay: `${index * 80}ms` }}
+              >
                 <Image
-                  src={leadPost.image}
+                  src={post.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  className={`transition duration-700 group-hover:scale-[1.03] ${
-                    leadPost.cover ? "object-cover" : "object-contain p-8"
-                  }`}
+                  sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+                  className="object-cover transition duration-700 group-hover:scale-[1.05]"
                 />
-              </span>
-              <span className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10">
-                <span className="eyebrow">{leadPost.dateLabel}</span>
-                <span className="mt-3 block text-[clamp(1.45rem,3vw,2.1rem)] font-semibold leading-tight group-hover:text-brand">
-                  {leadPost.title}
+                <span className="absolute inset-0 bg-gradient-to-t from-[#0f0d0c] via-[#0f0d0c]/45 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-6">
+                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
+                    {post.categoryLabel}
+                  </span>
+                  <span
+                    className={`mt-2 font-semibold leading-tight text-white ${
+                      index === 0 ? "text-[clamp(1.45rem,3vw,2.2rem)]" : "text-xl"
+                    }`}
+                  >
+                    {post.title}
+                  </span>
+                  <span className="mt-2 line-clamp-2 text-sm leading-6 text-white/65">{post.excerpt}</span>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-brand">
+                    Прочети
+                    <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </span>
                 </span>
-                <span className="mt-3 block text-sm leading-6 text-muted sm:text-base">{leadPost.excerpt}</span>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm text-brand">
-                  Прочети
-                  <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
-          ) : null}
-
-          {otherPosts.length > 0 ? (
-            <ul className="mt-4 divide-y divide-line border-y border-line">
-              {otherPosts.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="group flex items-center gap-4 py-5 sm:gap-6 sm:py-6">
-                    <span className="relative h-16 w-20 shrink-0 overflow-hidden bg-mist sm:h-24 sm:w-36">
-                      <Image
-                        src={post.image}
-                        alt=""
-                        fill
-                        sizes="144px"
-                        className={post.cover ? "object-cover" : "object-contain p-2"}
-                      />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-medium group-hover:text-brand sm:text-lg">
-                        {post.title}
-                      </span>
-                      <span className="mt-1 line-clamp-2 block text-sm text-muted">{post.excerpt}</span>
-                    </span>
-                    <IconArrow className="hidden h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand sm:block" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </>
