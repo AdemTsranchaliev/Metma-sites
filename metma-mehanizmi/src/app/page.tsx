@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { IconArrow } from "@/components/icons";
-import { MechanismLift } from "@/components/MechanismLift";
 import { ProductCard } from "@/components/ProductCard";
 import { posts } from "@/data/blog";
 import {
+  type CategoryId,
   categories,
   featuredProducts,
   products,
@@ -27,6 +27,11 @@ const steps = [
   { n: "03", title: "Поръчка", text: "От склада или по заявка." },
 ];
 
+const categoryMood: Partial<Record<CategoryId, string>> = {
+  mechanisms: "/images/home-cat-mechanisms.jpg",
+  frame: "/images/home-cat-frame.jpg",
+};
+
 export default function Home() {
   const featured = featuredProducts().slice(0, 4);
 
@@ -45,12 +50,12 @@ export default function Home() {
       <section className="relative isolate min-h-[min(92svh,52rem)] overflow-hidden bg-[#1a1816] sm:min-h-[calc(100svh-4.25rem)]">
         <div className="home-hero-media absolute inset-0">
           <Image
-            src="/images/hero-workshop.jpg"
+            src="/images/home-hero-lift.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[62%_45%] sm:object-[70%_42%]"
+            className="object-cover object-[58%_48%] sm:object-[62%_45%]"
           />
         </div>
 
@@ -58,7 +63,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(14,12,11,0.48) 0%, rgba(14,12,11,0.18) 30%, rgba(14,12,11,0.42) 62%, rgba(14,12,11,0.9) 100%), linear-gradient(90deg, rgba(14,12,11,0.82) 0%, rgba(14,12,11,0.5) 38%, rgba(14,12,11,0.16) 68%, rgba(14,12,11,0.28) 100%)",
+              "linear-gradient(180deg, rgba(14,12,11,0.52) 0%, rgba(14,12,11,0.22) 32%, rgba(14,12,11,0.48) 64%, rgba(14,12,11,0.92) 100%), linear-gradient(90deg, rgba(14,12,11,0.84) 0%, rgba(14,12,11,0.48) 40%, rgba(14,12,11,0.14) 70%, rgba(14,12,11,0.3) 100%)",
           }}
         />
 
@@ -89,6 +94,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="relative isolate overflow-hidden border-b border-line">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/home-strip-warehouse.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#12100e]/72" />
+        </div>
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col justify-end gap-3 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-end md:justify-between">
+          <p className="home-hero-copy max-w-xl text-[clamp(1.45rem,3.4vw,2.2rem)] font-semibold leading-tight tracking-tight text-white">
+            Склад и серийно производство — готови за поръчка.
+          </p>
+          <Link
+            href="/produkti"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-white/85 transition hover:text-white"
+          >
+            Виж каталога
+            <IconArrow className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       <section className="border-b border-line bg-foam">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -106,7 +136,10 @@ export default function Home() {
 
           <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:mt-10 sm:gap-x-4 sm:gap-y-10 md:grid-cols-3">
             {categories.map((category, index) => {
+              const mood = categoryMood[category.id];
               const sample = productsByCategory(category.id)[0];
+              const src = mood ?? sample?.images[0];
+              const cover = Boolean(mood) || category.id === "displays";
               return (
                 <Link
                   key={category.id}
@@ -115,14 +148,14 @@ export default function Home() {
                   style={{ animationDelay: `${index * 60}ms` }}
                 >
                   <span className="relative block aspect-[5/4] overflow-hidden bg-mist">
-                    {sample ? (
+                    {src ? (
                       <Image
-                        src={sample.images[0]}
+                        src={src}
                         alt=""
                         fill
                         sizes="(min-width: 768px) 33vw, 50vw"
                         className={`transition duration-700 group-hover:scale-[1.04] ${
-                          category.id === "displays" ? "object-cover" : "object-contain p-4 sm:p-8"
+                          cover ? "object-cover" : "object-contain p-4 sm:p-8"
                         }`}
                       />
                     ) : null}
@@ -143,7 +176,7 @@ export default function Home() {
       </section>
 
       <section className="overflow-hidden border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div>
             <h2 className="display text-[clamp(2rem,4vw,3.4rem)]">Как се поръчва</h2>
             <p className="mt-2 max-w-md text-sm text-muted sm:mt-3 sm:text-base">
@@ -165,8 +198,14 @@ export default function Home() {
               <IconArrow className="h-4 w-4" />
             </Link>
           </div>
-          <div className="home-lift mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
-            <MechanismLift />
+          <div className="home-lift relative aspect-[16/10] w-full overflow-hidden bg-[#1a1816] sm:aspect-[5/4]">
+            <Image
+              src="/images/home-order-bench.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="object-cover object-[55%_55%]"
+            />
           </div>
         </div>
       </section>
