@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductGrid } from "@/components/ProductGrid";
 import { getCategories, getProductBySlug, getProducts, type UsaProduct } from "@/lib/catalog";
+import { breadcrumbJsonLd, clipText, itemListJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import { toneFor } from "@/lib/tones";
 
 export const dynamic = "force-static";
@@ -21,6 +24,43 @@ const labels: Record<string, string> = {
   display: "Display",
   decoration: "Egg decoration",
 };
+
+const categorySeo: Record<string, { title: string; description: string }> = {
+  classic: {
+    title: "Classic Easter Egg Kits",
+    description:
+      "Classic Easter egg coloring kits with dye tablets, cups, crayons and stickers. Easy Coloring, Basic and Luxury from METMA USA in Park Ridge, Illinois.",
+  },
+  children: {
+    title: "Children's Easter Egg Kits",
+    description:
+      "Children's Easter egg decorating kits with liquid dyes, stickers and characters: robots, unicorns, planets, neon, marble and more from METMA USA.",
+  },
+  display: {
+    title: "Retail Display",
+    description:
+      "Shop-floor retail display for METMA USA Easter egg dyes and coloring kits, made for stores in the United States.",
+  },
+  decoration: {
+    title: "Easter Egg Decoration",
+    description:
+      "Easter egg decoration from METMA USA: rubber stamps, shrink wraps, a coloring book, felt-tip pens and stickers.",
+  },
+};
+
+function categoryCopy(slug: string, label: string) {
+  return (
+    categorySeo[slug] ?? {
+      title: label,
+      description: `${label} from METMA USA. Easter egg dyes and decorating kits from Park Ridge, Illinois.`,
+    }
+  );
+}
+
+function productTitle(name: string) {
+  if (/egg|kit|display|stamp|wrap|sticker|pen|book|decoration/i.test(name)) return name;
+  return `${name} Easter Egg Kit`;
+}
 
 function instructionKind(url: string) {
   const path = url.split("?")[0].toLowerCase();
@@ -48,9 +88,33 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (labels[slug]) return { title: labels[slug] };
+  const categories = await getCategories();
+  const category = categories.find((item) => item.slug === slug);
+  if (category || labels[slug]) {
+    const copy = categoryCopy(slug, category?.label ?? labels[slug] ?? slug);
+    return pageMetadata({
+      title: copy.title,
+      description: copy.description,
+      path: `/products/${slug}`,
+    });
+  }
   const product = await getProductBySlug(slug);
-  return { title: product?.name ?? "Product" };
+  if (!product) {
+    return pageMetadata({
+      title: "Product",
+      description: "Easter egg kits from METMA USA.",
+      path: `/products/${slug}`,
+      noIndex: true,
+    });
+  }
+  return pageMetadata({
+    title: productTitle(product.name),
+    description: clipText(
+      product.shortDescription || product.description || `${product.name} Easter egg kit from METMA USA.`,
+    ),
+    path: `/products/${product.slug}`,
+    image: product.image,
+  });
 }
 
 export default async function ProductOrCategoryPage({
@@ -65,13 +129,29 @@ export default async function ProductOrCategoryPage({
     const all = await getProducts();
     const products = all.filter((item) => item.category === slug);
     const counts = Object.fromEntries(categories.map((category) => [category.slug, all.filter((item) => item.category === category.slug).length]));
+    const label = categories.find((item) => item.slug === slug)?.label ?? labels[slug] ?? slug;
+    const copy = categoryCopy(slug, label);
     return (
       <main className="hero-wash">
+        <JsonLd
+          data={[
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Easter Egg Kits", path: "/products" },
+              { name: copy.title, path: `/products/${slug}` },
+            ]),
+            itemListJsonLd(
+              copy.title,
+              products.map((item) => ({ name: item.name, path: `/products/${item.slug}` })),
+            ),
+          ]}
+        />
         <div className="container-usa py-8 sm:py-10">
           <p className="inline-flex rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.18em] text-white uppercase" style={{ background: toneFor(slug).chip }}>
             Products
           </p>
-          <h1 className="font-display mt-3 text-4xl text-[var(--usa-navy)] sm:text-5xl">{labels[slug] ?? slug}</h1>
+          <h1 className="font-display mt-3 text-4xl text-[var(--usa-navy)] sm:text-5xl">{label}</h1>
+          <p className="mt-4 max-w-xl text-[var(--usa-mute)]">{copy.description}</p>
           <div className="mt-6">
             <ProductCatalog products={products} categories={categories} activeCategory={slug} counts={counts} />
           </div>
@@ -93,6 +173,25 @@ export default async function ProductOrCategoryPage({
 
   return (
     <main>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Easter Egg Kits", path: "/products" },
+            { name: categoryLabel, path: `/products/${product.category}` },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+          productJsonLd({
+            name: product.name,
+            description: product.description || product.shortDescription,
+            path: `/products/${product.slug}`,
+            images: product.images.length > 0 ? product.images : [product.image],
+            sku: product.sku,
+            brand: siteConfig.shortName,
+            category: categoryLabel,
+          }),
+        ]}
+      />
       <div className="hero-wash">
         <div className="container-usa py-8 sm:py-10">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--usa-mute)]">

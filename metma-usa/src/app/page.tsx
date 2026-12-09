@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { MediaImg } from "@/components/MediaImg";
 import { ProductGrid } from "@/components/ProductGrid";
@@ -5,14 +6,21 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { ProductionCapabilities } from "@/components/ProductionCapabilities";
 import { contact } from "@/data/content";
 import { getCategories, getProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+export const metadata: Metadata = pageMetadata({
+  description: siteConfig.defaultDescription,
+  path: "/",
+});
+
 const tiles = [
-  { slug: "classic", title: "Classic Kits", image: "/images/classic-kits.webp" },
-  { slug: "children", title: "Children Kits", image: "/images/children-kits.webp" },
-  { slug: "display", title: "Display", image: "/images/display-home.webp" },
-  { slug: "decoration", title: "Egg Decoration", image: "/images/egg-decoration.webp" },
+  { slug: "classic", title: "Classic Kits", image: "/images/classic-kits.webp", alt: "Classic Easter egg coloring kits" },
+  { slug: "children", title: "Children Kits", image: "/images/children-kits.webp", alt: "Children's Easter egg decorating kits" },
+  { slug: "display", title: "Display", image: "/images/display-home.webp", alt: "METMA USA retail display for Easter egg kits" },
+  { slug: "decoration", title: "Egg Decoration", image: "/images/egg-decoration.webp", alt: "Easter egg decoration supplies" },
 ];
 
 export default async function HomePage() {
@@ -59,7 +67,7 @@ export default async function HomePage() {
                   <div className="flex h-32 w-full items-end justify-center sm:h-40 lg:h-44">
                     <MediaImg
                       src={tile.image}
-                      alt=""
+                      alt={tile.alt}
                       className="max-h-32 w-full object-contain drop-shadow-[0_12px_16px_rgba(28,25,23,0.14)] transition duration-300 group-hover:-translate-y-1.5 sm:max-h-40 lg:max-h-44"
                       sizes="(max-width:1024px) 45vw, 22vw"
                       widths={[200, 320, 420]}

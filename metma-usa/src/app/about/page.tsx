@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { MediaImg } from "@/components/MediaImg";
 import { contact, productionImages, team } from "@/data/content";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "METMA USA LTD. makes Easter egg dyes and packaging in Park Ridge, Illinois. A family production since 1989, with a US office since 2021.",
+  path: "/about",
+});
 
 const milestones = [
   { year: "1989", text: "The company starts trade with food products.", color: "#2f7de1" },
@@ -37,6 +44,12 @@ export default function AboutPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       <section className="hero-wash overflow-hidden">
         <div className="container-usa grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20">
           <div>
@@ -113,7 +126,7 @@ export default function AboutPage() {
                 <figure key={person.name} className="flex items-center gap-4 rounded-[1.6rem] bg-white p-4 shadow-[0_18px_40px_-30px_rgba(12,35,64,0.7)] md:flex-col md:px-6 md:py-8 md:text-center">
                   <MediaImg
                     src={person.image}
-                    alt=""
+                    alt={`${titleCase(person.name)}, ${titleCase(person.role)}`}
                     className="h-24 w-24 shrink-0 rounded-full object-cover md:h-44 md:w-44"
                     style={{ boxShadow: `0 0 0 3px white, 0 0 0 6px ${ring}` }}
                     sizes="(max-width:768px) 96px, 176px"
@@ -136,7 +149,7 @@ export default function AboutPage() {
         {factory ? (
           <MediaImg
             src={factory.src}
-            alt=""
+            alt={factory.alt}
             className="h-64 w-full object-cover sm:h-80"
             sizes="100vw"
             widths={[640, 960, 1280, 1600]}

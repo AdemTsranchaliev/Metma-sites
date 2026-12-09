@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/InquiryForm";
 import { SocialIcon } from "@/components/Icons";
+import { JsonLd } from "@/components/JsonLd";
 import { contact, socialLinks } from "@/data/content";
+import { breadcrumbJsonLd, contactPageJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Contact METMA USA LTD. at 444 N Northwest Hwy, Park Ridge, Illinois. Orders and samples: sales@metma-usa.com or 1-847-868-6520.",
+  path: "/contact",
+});
 
 function officeLines(location: string) {
   const [street, city, state] = location.split(",").map((part) => part.trim());
@@ -24,6 +31,15 @@ export default function ContactPage() {
 
   return (
     <main>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          contactPageJsonLd({ title: "Contact METMA USA", path: "/contact" }),
+        ]}
+      />
       <section className="hero-wash">
         <div className="container-usa py-14 md:py-20">
           <p className="inline-flex rounded-full bg-[var(--usa-red)] px-3 py-1 text-[0.7rem] font-bold tracking-[0.18em] text-white uppercase">
