@@ -45,12 +45,12 @@ export default function Home() {
       <section className="relative isolate min-h-[min(92svh,52rem)] overflow-hidden bg-[#1a1816] sm:min-h-[calc(100svh-4.25rem)]">
         <div className="home-hero-media absolute inset-0">
           <Image
-            src="/images/hero.jpg"
+            src="/images/hero-workshop.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[68%_42%] sm:object-[72%_40%]"
+            className="object-cover object-[62%_45%] sm:object-[70%_42%]"
           />
         </div>
 
@@ -58,7 +58,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(18,16,14,0.55) 0%, rgba(18,16,14,0.28) 28%, rgba(18,16,14,0.45) 58%, rgba(18,16,14,0.88) 100%), linear-gradient(90deg, rgba(18,16,14,0.78) 0%, rgba(18,16,14,0.42) 42%, rgba(18,16,14,0.12) 72%, rgba(18,16,14,0.35) 100%)",
+              "linear-gradient(180deg, rgba(14,12,11,0.48) 0%, rgba(14,12,11,0.18) 30%, rgba(14,12,11,0.42) 62%, rgba(14,12,11,0.9) 100%), linear-gradient(90deg, rgba(14,12,11,0.82) 0%, rgba(14,12,11,0.5) 38%, rgba(14,12,11,0.16) 68%, rgba(14,12,11,0.28) 100%)",
           }}
         />
 
