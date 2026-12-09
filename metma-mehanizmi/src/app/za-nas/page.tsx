@@ -4,34 +4,49 @@ import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { IconArrow } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHead } from "@/components/PageHead";
 import { faqs } from "@/data/faq";
-import { getProduct } from "@/data/products";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { aboutParagraphs, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "За нас",
-  description: "МЕТМА ООД, Пазарджик — механизми за мека мебел, серийно производство и поръчки по заявка.",
+  description:
+    "МЕТМА ООД в Пазарджик — серийно производство на механизми за мека мебел, склад и поръчки по заявка.",
   path: "/za-nas",
 });
 
-const points = [
-  { n: "01", title: "Серийно", text: "На склад." },
-  { n: "02", title: "Качество", text: "Специализирани машини." },
-  { n: "03", title: "Мека мебел", text: "Основният фокус." },
-  { n: "04", title: "По заявка", text: "Индивидуални поръчки." },
+const pillars = [
+  {
+    n: "01",
+    title: "Серийно производство",
+    text: "Поддържаме постоянни наличности от утвърдени модели, за да реагираме бързо на запитвания от производители на мека мебел.",
+  },
+  {
+    n: "02",
+    title: "Специализирани машини",
+    text: "Производствената база е оборудвана със специфични машини и приспособления за механизми, рамки и детайли.",
+  },
+  {
+    n: "03",
+    title: "Фокус върху мека мебел",
+    text: "Приоритетът ни е повдигане на матрак, рамкови системи и свързани компоненти за дивани, фотьойли и кухненски ъгли.",
+  },
+  {
+    n: "04",
+    title: "Поръчки по заявка",
+    text: "Освен серийните позиции изпълняваме и индивидуални заявки, когато проектът изисква различна дължина, конфигурация или количество.",
+  },
 ];
 
-const photos = [
-  getProduct("darven-displey-kendi"),
-  getProduct("mehanizam-za-povdigane-na-matrak-45-za-amortisor"),
-  getProduct("mehanizam-fotoyl-poli"),
-].filter((item) => item !== undefined);
+const story = [
+  ...aboutParagraphs,
+  "Работим директно с производители и търговци, които търсят ясна комуникация за наличност, срокове и подходящ механизъм за конкретния модел мебел. Каталогът обхваща повдигащи системи, рамкови механизми, детайли, пружини и отделна линия дървени дисплеи.",
+  "Целта е една: стабилен партньор в Пазарджик — от първото запитване до повтарящи се доставки от склада или по поръчка.",
+];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -41,74 +56,163 @@ export default function AboutPage() {
           faqJsonLd(faqs),
         ]}
       />
-      <PageHead
-        eyebrow={`${siteConfig.legalName} · Пазарджик`}
-        title="За нас"
-        lede="Механизми, модули и детайли за мека мебел. Серийно производство, склад и поръчки по заявка."
-      />
 
-      <div className="mt-12 grid gap-3 lg:grid-cols-12">
-        {photos[0] ? (
-          <Link
-            href={`/produkti/${photos[0].slug}`}
-            aria-label={photos[0].title}
-            className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist lg:col-span-7"
-          >
-            <Image
-              src={photos[0].images[0]}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover transition duration-700 group-hover:scale-[1.03]"
-            />
-          </Link>
-        ) : null}
-        <div className="grid gap-3 lg:col-span-5">
-          {photos.slice(1).map((product) => (
-            <Link
-              key={product.slug}
-              href={`/produkti/${product.slug}`}
-              aria-label={product.title}
-              className="group relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-mist"
-            >
-              <Image
-                src={product.images[0]}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-contain p-6 transition duration-700 group-hover:scale-[1.03]"
-              />
-            </Link>
-          ))}
+      <section className="relative isolate min-h-[min(72svh,36rem)] overflow-hidden bg-[#12100e] sm:min-h-[28rem]">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/home-order-bench.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[55%_50%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#12100e]/92 via-[#12100e]/72 to-[#12100e]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#12100e]/85 via-transparent to-[#12100e]/35" />
         </div>
-      </div>
-
-      <ol className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-        {points.map((point) => (
-          <li
-            key={point.n}
-            className="border-b border-line py-6 pr-4 lg:border-r lg:border-b-0 lg:pl-6 lg:first:pl-0 lg:last:border-r-0"
-          >
-            <p className="display text-sm text-brand">{point.n}</p>
-            <h2 className="mt-2 font-medium">{point.title}</h2>
-            <p className="mt-1 text-sm text-muted">{point.text}</p>
-          </li>
-        ))}
-      </ol>
-
-      <section id="vaprosi" className="mt-16 scroll-mt-24">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="display text-4xl">Въпроси</h2>
-          <Link href="/kontakti" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
-            Запитване
-            <IconArrow className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-6 max-w-3xl">
-          <FaqList items={faqs} />
+        <div className="relative z-10 mx-auto flex min-h-[min(72svh,36rem)] max-w-6xl flex-col justify-end px-5 pb-12 pt-24 sm:min-h-[28rem] sm:px-8 sm:pb-16">
+          <p className="eyebrow text-white/50">
+            {siteConfig.legalName} · Пазарджик
+          </p>
+          <h1 className="display mt-4 max-w-[12ch] text-[clamp(3rem,10vw,5.5rem)] text-white">
+            За нас
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/72 sm:text-lg sm:leading-8">
+            Произвеждаме механизми, модули и детайли за меката мебел — серийно, със склад и с възможност за поръчки по заявка.
+          </p>
         </div>
       </section>
-    </div>
+
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:items-start">
+          <div>
+            <p className="eyebrow">История</p>
+            <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">
+              Производство с ясен фокус
+            </h2>
+          </div>
+          <div className="space-y-5 text-base leading-8 text-ink/90 sm:text-lg sm:leading-8">
+            {story.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="text-muted first:text-ink">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-foam">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Подход</p>
+              <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">Как работим</h2>
+            </div>
+            <Link href="/produkti" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+              Към каталога
+              <IconArrow className="h-4 w-4" />
+            </Link>
+          </div>
+          <ol className="mt-10 grid gap-0 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+            {pillars.map((point) => (
+              <li
+                key={point.n}
+                className="border-b border-line py-7 pr-5 sm:border-r sm:odd:pr-6 sm:even:pl-6 lg:border-b-0 lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
+              >
+                <p className="display text-2xl text-brand">{point.n}</p>
+                <h3 className="mt-3 text-lg font-semibold leading-snug">{point.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{point.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+          <div className="relative aspect-[16/11] overflow-hidden bg-[#1a1816] lg:aspect-[5/4]">
+            <Image
+              src="/images/home-hero-lift.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[62%_45%]"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Производство</p>
+            <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight">
+              От цеха до склада
+            </h2>
+            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              Механизмите се произвеждат и подготвят в Пазарджик. За серийните модели поддържаме наличности, а за специфични проекти уточняваме параметрите още при запитването — дължина, тип повдигане, амортисьор или рамкова конфигурация.
+            </p>
+            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              Така клиентът получава ясен отговор: какво е на склад, какво се прави по заявка и как продължава поръчката.
+            </p>
+            <Link href="/kontakti" className="btn mt-8 min-h-12 gap-2">
+              Изпрати запитване
+              <IconArrow className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-foam">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+          <div className="order-2 lg:order-1">
+            <p className="eyebrow">Партньорство</p>
+            <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight">
+              За производители на мебели
+            </h2>
+            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              Работим с фирми, които сглобяват мека мебел и имат нужда от надеждни механизми без излишна сложност в комуникацията. Каталогът е структуриран по групи — механизми, рамки, детайли, дисплеи — за да се стига бързо до правилната позиция.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/produkti" className="btn min-h-12 justify-center gap-2">
+                Каталог
+                <IconArrow className="h-4 w-4" />
+              </Link>
+              <a
+                href={siteConfig.mobileHref}
+                className="inline-flex min-h-12 items-center justify-center border border-line px-5 text-sm font-medium transition hover:border-ink"
+              >
+                {siteConfig.mobile}
+              </a>
+            </div>
+          </div>
+          <div className="relative order-1 aspect-[16/11] overflow-hidden bg-[#1a1816] lg:order-2 lg:aspect-[5/4]">
+            <Image
+              src="/images/home-strip-warehouse.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="vaprosi" className="scroll-mt-24 bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Подкрепа</p>
+              <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">Въпроси</h2>
+            </div>
+            <Link
+              href="/kontakti"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-deep"
+            >
+              Запитване
+              <IconArrow className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 max-w-3xl">
+            <FaqList items={faqs} />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -47,7 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
   const more = posts.filter((item) => item.slug !== post.slug);
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <article>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -65,62 +65,121 @@ export default async function BlogPostPage({ params }: Props) {
           }),
         ]}
       />
-      <Link href="/blog" className="text-sm text-muted hover:text-ink">
-        Блог
-      </Link>
-      <p className="mt-8 text-sm text-muted">{post.dateLabel}</p>
-      <h1 className="display mt-3 max-w-3xl border-b border-line pb-8 text-4xl sm:text-6xl">{post.title}</h1>
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+
+      <header className="relative isolate min-h-[min(68svh,32rem)] overflow-hidden bg-[#12100e] sm:min-h-[26rem]">
+        <div className="absolute inset-0">
           <Image
             src={post.image}
-            alt={post.title}
+            alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className={post.cover ? "object-cover" : "object-contain p-8"}
+            sizes="100vw"
+            className="object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#12100e] via-[#12100e]/55 to-[#12100e]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#12100e]/75 via-[#12100e]/25 to-transparent" />
         </div>
-        <div className="space-y-4 text-lg leading-8">
-          <p className="text-muted">{post.excerpt}</p>
-          {post.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="relative z-10 mx-auto flex min-h-[min(68svh,32rem)] max-w-6xl flex-col justify-end px-5 pb-12 pt-24 sm:min-h-[26rem] sm:px-8 sm:pb-16">
+          <Link href="/blog" className="text-sm text-white/55 transition hover:text-white">
+            ← Блог
+          </Link>
+          <p className="mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
+            {post.categoryLabel} · {post.dateLabel}
+          </p>
+          <h1 className="mt-3 max-w-3xl text-[clamp(2rem,5.5vw,3.6rem)] font-semibold leading-[1.05] tracking-tight text-white">
+            {post.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+            {post.excerpt}
+          </p>
         </div>
-      </div>
+      </header>
 
-      <p className="mt-8">
-        <Link href={post.categoryHref} className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
-          {post.categoryLabel}
-          <IconArrow className="h-4 w-4" />
-        </Link>
-      </p>
-
-      {related.length > 0 ? (
-        <section className="mt-16 border-t border-line pt-12">
-          <h2 className="display text-4xl">От каталога</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            {related.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-16">
+          <div className="space-y-6 text-base leading-8 text-ink/90 sm:text-lg sm:leading-9">
+            {post.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 56)}>{paragraph}</p>
             ))}
+            <p className="pt-2">
+              <Link
+                href={post.categoryHref}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-deep"
+              >
+                Към {post.categoryLabel.toLowerCase()}
+                <IconArrow className="h-4 w-4" />
+              </Link>
+            </p>
           </div>
-        </section>
-      ) : null}
 
-      {more.length > 0 ? (
-        <section className="mt-14 border-t border-line pt-10">
-          <h2 className="text-sm font-medium text-muted">Още от блога</h2>
-          <ul className="mt-4 space-y-3">
-            {more.map((item) => (
-              <li key={item.slug}>
-                <Link href={`/blog/${item.slug}`} className="font-semibold hover:text-brand">
-                  {item.title}
+          <aside className="lg:pt-1">
+            <div className="border border-line bg-foam p-6 sm:p-7 lg:sticky lg:top-24">
+              <p className="eyebrow">Запитване</p>
+              <p className="mt-3 text-sm leading-6 text-muted">
+                Наличност, размер и подходящ модел — уточняваме при обаждане или през формата.
+              </p>
+              <Link href="/kontakti" className="btn mt-6 min-h-11 w-full justify-center gap-2">
+                Свържи се
+                <IconArrow className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/produkti"
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center border border-line text-sm transition hover:border-ink"
+              >
+                Каталог
+              </Link>
+            </div>
+          </aside>
+        </div>
+
+        {related.length > 0 ? (
+          <section className="mt-16 border-t border-line pt-12 sm:mt-20">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">От каталога</h2>
+              <Link href={post.categoryHref} className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+                Всички в групата
+                <IconArrow className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-3">
+              {related.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {more.length > 0 ? (
+          <section className="mt-14 border-t border-line pt-10 sm:mt-16">
+            <h2 className="text-sm font-medium text-muted">Още от блога</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {more.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/blog/${item.slug}`}
+                  className="group grid overflow-hidden border border-line bg-foam sm:grid-cols-[0.9fr_1.1fr]"
+                >
+                  <span className="relative block aspect-[16/11] bg-mist sm:aspect-auto sm:min-h-[8.5rem]">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="200px"
+                      className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <span className="flex flex-col justify-center px-5 py-4">
+                    <span className="eyebrow">{item.categoryLabel}</span>
+                    <span className="mt-2 font-semibold leading-snug group-hover:text-brand">
+                      {item.title}
+                    </span>
+                  </span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </div>
     </article>
   );
 }
