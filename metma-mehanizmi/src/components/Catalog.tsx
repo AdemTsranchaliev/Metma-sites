@@ -13,7 +13,10 @@ export function Catalog({ active = "all" }: { active?: CategoryId | "all" }) {
 
   return (
     <div>
-      <nav className="flex gap-6 overflow-x-auto border-b border-line" aria-label="Категории">
+      <nav
+        className="-mx-4 flex gap-4 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:gap-6 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        aria-label="Категории"
+      >
         <FilterLink href="/produkti" active={active === "all"}>
           Всички · {products.length}
         </FilterLink>
@@ -27,10 +30,10 @@ export function Catalog({ active = "all" }: { active?: CategoryId | "all" }) {
           </FilterLink>
         ))}
       </nav>
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-5 text-sm text-muted sm:mt-6">
         {visible.length} {visible.length === 1 ? "продукт" : "продукта"}
       </p>
-      <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:mt-6 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3">
         {visible.map((product) => (
           <ProductCard key={product.slug} product={product} />
         ))}

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
       <p className="text-sm font-semibold text-brand-deep">404</p>
       <h1 className="display mt-3 text-5xl">Страницата липсва</h1>
       <p className="mt-4 text-muted">Адресът не отговаря на страница от сайта.</p>

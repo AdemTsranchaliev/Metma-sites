@@ -10,9 +10,9 @@ export function Footer() {
   return (
     <footer className="mt-0 bg-[#12100e] text-white">
       <div className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-12">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-9 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-12">
           <div>
-            <p className="display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">Готови за запитване</p>
+            <p className="display text-[clamp(1.65rem,7vw,2.8rem)] leading-none">Готови за запитване</p>
             <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
               Наличности, серийни модели и поръчки по заявка от Пазарджик.
             </p>
@@ -24,8 +24,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-2 sm:px-8 sm:py-16 lg:grid-cols-[1.35fr_1fr_1fr_1.15fr] lg:gap-12">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.35fr_1fr_1fr_1.15fr] lg:gap-12">
+        <div className="col-span-2 lg:col-span-1">
           <div className="brightness-0 invert">
             <Wordmark />
           </div>
@@ -94,7 +94,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}
           </p>

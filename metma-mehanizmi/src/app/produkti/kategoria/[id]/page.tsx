@@ -25,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   return pageMetadata({
     title: category.name,
-    description: `${category.summary} Производство на МЕТМА ООД в Пазарджик. Размери и наличност при запитване.`,
+    description: `${category.name} — ${category.summary} Производство на МЕТМА ООД в Пазарджик. Размери и наличност при запитване.`,
     path: `/produkti/kategoria/${category.id}`,
+    keywords: [category.name, "МЕТМА", "Пазарджик", "мебелни механизми"],
   });
 }
 
@@ -38,7 +39,7 @@ export default async function CategoryPage({ params }: Props) {
   const list = productsByCategory(category.id);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-20">
       <JsonLd
         data={[
           breadcrumbJsonLd([

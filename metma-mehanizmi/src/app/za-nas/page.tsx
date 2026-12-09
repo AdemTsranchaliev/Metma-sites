@@ -13,6 +13,12 @@ export const metadata: Metadata = pageMetadata({
   description:
     "МЕТМА ООД в Пазарджик — серийно производство на механизми за мека мебел, склад и поръчки по заявка.",
   path: "/za-nas",
+  keywords: [
+    "МЕТМА ООД",
+    "производство механизми",
+    "мека мебел Пазарджик",
+    "серийно производство",
+  ],
 });
 
 const pillars = [
@@ -57,7 +63,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="relative isolate min-h-[min(72svh,36rem)] overflow-hidden bg-[#12100e] sm:min-h-[28rem]">
+      <section className="relative isolate min-h-[min(62svh,28rem)] overflow-hidden bg-[#12100e] sm:min-h-[28rem]">
         <div className="absolute inset-0">
           <Image
             src="/images/home-order-bench.jpg"
@@ -70,28 +76,28 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#12100e]/92 via-[#12100e]/72 to-[#12100e]/35" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#12100e]/85 via-transparent to-[#12100e]/35" />
         </div>
-        <div className="relative z-10 mx-auto flex min-h-[min(72svh,36rem)] max-w-6xl flex-col justify-end px-5 pb-12 pt-24 sm:min-h-[28rem] sm:px-8 sm:pb-16">
+        <div className="relative z-10 mx-auto flex min-h-[min(62svh,28rem)] max-w-6xl flex-col justify-end px-4 pb-10 pt-20 sm:min-h-[28rem] sm:px-8 sm:pb-16">
           <p className="eyebrow text-white/50">
             {siteConfig.legalName} · Пазарджик
           </p>
-          <h1 className="display mt-4 max-w-[12ch] text-[clamp(3rem,10vw,5.5rem)] text-white">
+          <h1 className="display mt-3 max-w-[12ch] text-[clamp(2.6rem,12vw,5.5rem)] text-white sm:mt-4">
             За нас
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-white/72 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-white/72 sm:mt-5 sm:text-lg sm:leading-8">
             Произвеждаме механизми, модули и детайли за меката мебел — серийно, със склад и с възможност за поръчки по заявка.
           </p>
         </div>
       </section>
 
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:items-start">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:items-start">
           <div>
             <p className="eyebrow">История</p>
-            <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">
+            <h2 className="display mt-2 text-[clamp(1.9rem,8vw,3.6rem)] sm:mt-3">
               Производство с ясен фокус
             </h2>
           </div>
-          <div className="space-y-5 text-base leading-8 text-ink/90 sm:text-lg sm:leading-8">
+          <div className="space-y-5 text-[0.95rem] leading-7 text-ink/90 sm:text-lg sm:leading-8">
             {story.map((paragraph) => (
               <p key={paragraph.slice(0, 48)} className="text-muted first:text-ink">
                 {paragraph}
@@ -102,25 +108,25 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-line bg-foam">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Подход</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">Как работим</h2>
+              <h2 className="display mt-2 text-[clamp(1.9rem,8vw,3.6rem)] sm:mt-3">Как работим</h2>
             </div>
             <Link href="/produkti" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
               Към каталога
               <IconArrow className="h-4 w-4" />
             </Link>
           </div>
-          <ol className="mt-10 grid gap-0 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-0 border-t border-line sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((point) => (
               <li
                 key={point.n}
-                className="border-b border-line py-7 pr-5 sm:border-r sm:odd:pr-6 sm:even:pl-6 lg:border-b-0 lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
+                className="border-b border-line py-6 pr-3 sm:border-r sm:py-7 sm:odd:pr-6 sm:even:pl-6 lg:border-b-0 lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
                 <p className="display text-2xl text-brand">{point.n}</p>
-                <h3 className="mt-3 text-lg font-semibold leading-snug">{point.title}</h3>
+                <h3 className="mt-3 text-base font-semibold leading-snug sm:text-lg">{point.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{point.text}</p>
               </li>
             ))}
@@ -129,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-12 sm:gap-8 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
           <div className="relative aspect-[16/11] overflow-hidden bg-[#1a1816] lg:aspect-[5/4]">
             <Image
               src="/images/home-hero-lift.jpg"
@@ -141,16 +147,16 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="eyebrow">Производство</p>
-            <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight">
+            <h2 className="mt-2 text-[clamp(1.55rem,6.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight sm:mt-3">
               От цеха до склада
             </h2>
-            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-4 text-[0.95rem] leading-7 text-muted sm:text-lg sm:leading-8">
               Механизмите се произвеждат и подготвят в Пазарджик. За серийните модели поддържаме наличности, а за специфични проекти уточняваме параметрите още при запитването — дължина, тип повдигане, амортисьор или рамкова конфигурация.
             </p>
-            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-4 text-[0.95rem] leading-7 text-muted sm:text-lg sm:leading-8">
               Така клиентът получава ясен отговор: какво е на склад, какво се прави по заявка и как продължава поръчката.
             </p>
-            <Link href="/kontakti" className="btn mt-8 min-h-12 gap-2">
+            <Link href="/kontakti" className="btn mt-7 min-h-12 w-full justify-center gap-2 sm:mt-8 sm:w-auto">
               Изпрати запитване
               <IconArrow className="h-4 w-4" />
             </Link>
@@ -159,23 +165,23 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-line bg-foam">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-12 sm:gap-8 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 lg:order-1">
             <p className="eyebrow">Партньорство</p>
-            <h2 className="mt-3 text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight">
+            <h2 className="mt-2 text-[clamp(1.55rem,6.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight sm:mt-3">
               За производители на мебели
             </h2>
-            <p className="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-4 text-[0.95rem] leading-7 text-muted sm:text-lg sm:leading-8">
               Работим с фирми, които сглобяват мека мебел и имат нужда от надеждни механизми без излишна сложност в комуникацията. Каталогът е структуриран по групи — механизми, рамки, детайли, дисплеи — за да се стига бързо до правилната позиция.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/produkti" className="btn min-h-12 justify-center gap-2">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+              <Link href="/produkti" className="btn min-h-12 w-full justify-center gap-2 sm:w-auto">
                 Каталог
                 <IconArrow className="h-4 w-4" />
               </Link>
               <a
                 href={siteConfig.mobileHref}
-                className="inline-flex min-h-12 items-center justify-center border border-line px-5 text-sm font-medium transition hover:border-ink"
+                className="inline-flex min-h-12 w-full items-center justify-center border border-line px-5 text-sm font-medium transition hover:border-ink sm:w-auto"
               >
                 {siteConfig.mobile}
               </a>
@@ -194,11 +200,11 @@ export default function AboutPage() {
       </section>
 
       <section id="vaprosi" className="scroll-mt-24 bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Подкрепа</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)]">Въпроси</h2>
+              <h2 className="display mt-2 text-[clamp(1.9rem,8vw,3.6rem)] sm:mt-3">Въпроси</h2>
             </div>
             <Link
               href="/kontakti"

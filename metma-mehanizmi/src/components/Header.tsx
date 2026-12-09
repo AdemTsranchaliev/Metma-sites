@@ -2,18 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { IconArrow } from "@/components/icons";
 import { Wordmark } from "@/components/Wordmark";
 import { nav, siteConfig } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-xl supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-16 max-w-6xl items-center px-4 sm:h-[4.25rem] sm:px-8">
         <Wordmark priority />
         <nav className="ml-12 hidden items-center gap-8 lg:flex" aria-label="Основно">
           {nav.map((item) => {
@@ -46,10 +57,10 @@ export function Header() {
         </div>
         <button
           type="button"
-          className="ml-auto inline-flex h-10 w-10 items-center justify-center lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 items-center justify-center lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          onClick={() => setOpenPath(open ? null : pathname)}
+          onClick={() => setOpen((value) => !value)}
         >
           <span className="sr-only">{open ? "Затвори менюто" : "Отвори менюто"}</span>
           <span className="flex w-5 flex-col gap-1.5">
@@ -61,21 +72,40 @@ export function Header() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="border-t border-line bg-paper px-5 py-6 lg:hidden"
+          className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-paper px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 lg:hidden"
           aria-label="Мобилно"
         >
           <ul className="flex flex-col">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="display block py-2 text-4xl">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const active =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`display block py-3 text-[2.35rem] leading-none ${
+                      active ? "text-brand" : "text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <a href={siteConfig.mobileHref} className="mt-6 block text-sm tabular-nums text-muted">
-            {siteConfig.mobile}
-          </a>
+          <div className="mt-6 grid gap-3 border-t border-line pt-6">
+            <Link href="/kontakti" className="btn min-h-12 w-full justify-center gap-2">
+              Запитване
+              <IconArrow className="h-4 w-4" />
+            </Link>
+            <a
+              href={siteConfig.mobileHref}
+              className="inline-flex min-h-12 items-center justify-center border border-line text-sm font-medium tabular-nums"
+            >
+              {siteConfig.mobile}
+            </a>
+          </div>
         </nav>
       ) : null}
     </header>

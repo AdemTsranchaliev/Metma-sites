@@ -19,6 +19,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   description: siteConfig.defaultDescription,
   path: "/",
+  keywords: siteConfig.keywords,
 });
 
 const steps = [
@@ -47,7 +48,7 @@ export default function Home() {
         }}
       />
 
-      <section className="relative isolate min-h-[min(94svh,54rem)] overflow-hidden bg-[#12100e] sm:min-h-[calc(100svh-4.25rem)]">
+      <section className="relative isolate min-h-[min(86svh,42rem)] overflow-hidden bg-[#12100e] sm:min-h-[calc(100svh-4.25rem)]">
         <div className="home-hero-media absolute inset-0">
           <Image
             src="/images/home-hero-lift.jpg"
@@ -55,7 +56,7 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_45%] sm:object-[68%_40%]"
+            className="object-cover object-[78%_42%] sm:object-[68%_40%]"
           />
         </div>
 
@@ -63,23 +64,23 @@ export default function Home() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(12,10,9,0.42) 0%, rgba(12,10,9,0.12) 36%, rgba(12,10,9,0.4) 70%, rgba(12,10,9,0.88) 100%), linear-gradient(105deg, rgba(12,10,9,0.78) 0%, rgba(12,10,9,0.38) 38%, rgba(12,10,9,0.08) 66%, rgba(12,10,9,0.28) 100%)",
+              "linear-gradient(180deg, rgba(12,10,9,0.5) 0%, rgba(12,10,9,0.18) 34%, rgba(12,10,9,0.5) 68%, rgba(12,10,9,0.92) 100%), linear-gradient(105deg, rgba(12,10,9,0.82) 0%, rgba(12,10,9,0.42) 40%, rgba(12,10,9,0.1) 70%, rgba(12,10,9,0.3) 100%)",
           }}
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[min(94svh,54rem)] max-w-6xl flex-col justify-end px-5 pb-14 pt-24 sm:min-h-[calc(100svh-4.25rem)] sm:px-8 sm:pb-20 lg:justify-center lg:pb-24">
+        <div className="relative z-10 mx-auto flex min-h-[min(86svh,42rem)] max-w-6xl flex-col justify-end px-4 pb-10 pt-20 sm:min-h-[calc(100svh-4.25rem)] sm:px-8 sm:pb-20 lg:justify-center lg:pb-24">
           <div className="home-hero-copy max-w-2xl text-white">
             <p className="eyebrow text-white/55">Пазарджик · серийно</p>
-            <p className="display mt-4 text-[clamp(3.6rem,16vw,8.2rem)] text-brand drop-shadow-[0_8px_40px_rgba(225,6,0,0.28)]">
+            <p className="display mt-3 text-[clamp(3.2rem,15vw,8.2rem)] text-brand drop-shadow-[0_8px_40px_rgba(225,6,0,0.28)] sm:mt-4">
               МЕТМА
             </p>
-            <h1 className="mt-4 max-w-[13ch] text-[clamp(1.7rem,5.8vw,3rem)] font-semibold leading-[1.05] tracking-tight text-white">
+            <h1 className="mt-3 max-w-[13ch] text-[clamp(1.55rem,6vw,3rem)] font-semibold leading-[1.08] tracking-tight text-white sm:mt-4">
               Механизми за мека мебел
             </h1>
-            <p className="mt-5 max-w-md text-[1rem] leading-7 text-white/72 sm:mt-6 sm:text-lg sm:leading-8">
+            <p className="mt-4 max-w-md text-[0.95rem] leading-7 text-white/72 sm:mt-6 sm:text-lg sm:leading-8">
               Производство, склад и поръчки по заявка — от механизми до дървени дисплеи.
             </p>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap">
+            <div className="mt-7 flex w-full flex-col gap-2.5 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
               <Link href="/kontakti" className="btn min-h-12 w-full justify-center gap-2 sm:min-w-[10.5rem] sm:w-auto">
                 Запитване
                 <IconArrow className="h-4 w-4" />
@@ -92,12 +93,11 @@ export default function Home() {
               </Link>
             </div>
           </div>
-
         </div>
       </section>
 
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-12 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div className="home-reveal order-2 lg:order-1">
             <p className="eyebrow">Производство</p>
             <h2 className="mt-3 max-w-xl text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-[1.12] tracking-tight text-ink">
@@ -127,11 +127,11 @@ export default function Home() {
       </section>
 
       <section className="border-b border-line bg-foam">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-5">
             <div className="home-reveal max-w-xl">
               <p className="eyebrow">Каталог</p>
-              <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">Шест групи</h2>
+              <h2 className="display mt-2 text-[clamp(2.1rem,8vw,4rem)] sm:mt-3">Шест групи</h2>
               <p className="mt-3 text-sm text-muted sm:text-base">
                 Механизми, рамки, детайли и дисплеи — с реални продуктови снимки.
               </p>
@@ -181,9 +181,11 @@ export default function Home() {
                     />
                   ) : null}
                   <span className="absolute inset-0 bg-gradient-to-t from-[#12100e]/82 via-[#12100e]/20 to-transparent" />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-                    <span className="text-base font-medium text-white sm:text-lg">{category.name}</span>
-                    <span className="shrink-0 text-xs tabular-nums text-white/70 sm:text-sm">
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-3 sm:p-5">
+                    <span className="text-sm font-medium leading-snug text-white sm:text-lg">
+                      {category.name}
+                    </span>
+                    <span className="shrink-0 text-[0.7rem] tabular-nums text-white/70 sm:text-sm">
                       {productCountLabel(productsByCategory(category.id).length)}
                     </span>
                   </span>
@@ -196,9 +198,9 @@ export default function Home() {
 
       <section className="overflow-hidden border-b border-line bg-[#161412] text-white">
         <div className="mx-auto grid max-w-6xl items-stretch gap-0 lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:pr-12">
+          <div className="order-2 flex flex-col justify-center px-4 py-12 sm:px-8 sm:py-20 lg:order-1 lg:pr-12">
             <p className="eyebrow text-white/45">Поръчка</p>
-            <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">Как се поръчва</h2>
+            <h2 className="display mt-2 text-[clamp(2.1rem,8vw,4rem)] sm:mt-3">Как се поръчва</h2>
             <p className="mt-3 max-w-md text-sm text-white/60 sm:text-base">
               Три ясни стъпки от запитването до доставката.
             </p>
@@ -222,7 +224,7 @@ export default function Home() {
               <IconArrow className="h-4 w-4" />
             </Link>
           </div>
-          <div className="home-lift relative min-h-[18rem] overflow-hidden sm:min-h-[24rem] lg:min-h-full">
+          <div className="home-lift relative order-1 min-h-[14rem] overflow-hidden sm:min-h-[24rem] lg:order-2 lg:min-h-full">
             <Image
               src="/images/home-order-bench.jpg"
               alt=""
@@ -237,18 +239,18 @@ export default function Home() {
 
       {featured.length > 0 ? (
         <section className="border-b border-line bg-foam">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-24">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Избрано</p>
-                <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">От каталога</h2>
+                <h2 className="display mt-2 text-[clamp(2.1rem,8vw,4rem)] sm:mt-3">От каталога</h2>
               </div>
               <Link href="/produkti" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
                 Всички
                 <IconArrow className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
               {featured.map((product, index) => (
                 <div key={product.slug} className="home-reveal" style={{ animationDelay: `${index * 70}ms` }}>
                   <ProductCard product={product} />
@@ -260,11 +262,11 @@ export default function Home() {
       ) : null}
 
       <section className="border-t border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Материали</p>
-              <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">Блог</h2>
+              <h2 className="display mt-2 text-[clamp(2.1rem,8vw,4rem)] sm:mt-3">Блог</h2>
             </div>
             <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
               Всички
@@ -286,15 +288,15 @@ export default function Home() {
                   className="object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
+              <span className="flex flex-col justify-center px-4 py-7 sm:px-10 sm:py-12">
                 <span className="eyebrow">
                   {posts[0].categoryLabel} · {posts[0].dateLabel}
                 </span>
-                <span className="mt-4 block text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold leading-[1.1] tracking-tight group-hover:text-brand">
+                <span className="mt-3 block text-[clamp(1.45rem,6.5vw,2.4rem)] font-semibold leading-[1.1] tracking-tight group-hover:text-brand sm:mt-4">
                   {posts[0].title}
                 </span>
-                <span className="mt-4 max-w-md text-base leading-7 text-muted">{posts[0].excerpt}</span>
-                <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+                <span className="mt-3 max-w-md text-[0.95rem] leading-7 text-muted sm:mt-4 sm:text-base">{posts[0].excerpt}</span>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand sm:mt-8">
                   Прочети
                   <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
                 </span>
@@ -320,9 +322,9 @@ export default function Home() {
                       className="object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   </span>
-                  <span className="flex flex-col justify-center px-5 py-5 sm:px-6">
+                  <span className="flex flex-col justify-center px-4 py-4 sm:px-6 sm:py-5">
                     <span className="eyebrow">{post.categoryLabel}</span>
-                    <span className="mt-2 block text-lg font-semibold leading-snug group-hover:text-brand sm:text-xl">
+                    <span className="mt-2 block text-base font-semibold leading-snug group-hover:text-brand sm:text-xl">
                       {post.title}
                     </span>
                     <span className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{post.excerpt}</span>

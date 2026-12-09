@@ -9,15 +9,17 @@ import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Блог",
-  description: "Кратки бележки за механизмите, рамките и дървените дисплеи на МЕТМА.",
+  description:
+    "Бележки за механизми за мека мебел, рамкови системи и дървени дисплеи от МЕТМА ООД.",
   path: "/blog",
+  keywords: ["блог МЕТМА", "механизми", "рамкови механизми", "дървени дисплеи"],
 });
 
 export default function BlogPage() {
   const [lead, ...rest] = posts;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-20">
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -42,7 +44,7 @@ export default function BlogPage() {
       {lead ? (
         <Link
           href={`/blog/${lead.slug}`}
-          className="group mt-12 grid overflow-hidden border border-line bg-foam lg:grid-cols-2"
+          className="group mt-8 grid overflow-hidden border border-line bg-foam sm:mt-12 lg:grid-cols-2"
         >
           <div className="relative aspect-[16/11] overflow-hidden bg-[#1a1816] lg:aspect-auto lg:min-h-[28rem]">
             <Image
@@ -54,15 +56,15 @@ export default function BlogPage() {
               className="object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           </div>
-          <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
+          <div className="flex flex-col justify-center px-4 py-7 sm:px-10 sm:py-12">
             <p className="eyebrow">
               {lead.categoryLabel} · {lead.dateLabel}
             </p>
-            <h2 className="mt-4 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.1] tracking-tight group-hover:text-brand">
+            <h2 className="mt-3 text-[clamp(1.45rem,6.5vw,2.6rem)] font-semibold leading-[1.1] tracking-tight group-hover:text-brand sm:mt-4">
               {lead.title}
             </h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-muted sm:text-lg">{lead.excerpt}</p>
-            <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+            <p className="mt-3 max-w-md text-[0.95rem] leading-7 text-muted sm:mt-4 sm:text-lg">{lead.excerpt}</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand sm:mt-8">
               Прочети
               <IconArrow className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </span>
@@ -87,9 +89,9 @@ export default function BlogPage() {
                   className="object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="flex flex-col justify-center px-5 py-5 sm:px-6">
+              <div className="flex flex-col justify-center px-4 py-4 sm:px-6 sm:py-5">
                 <p className="eyebrow">{post.categoryLabel}</p>
-                <h2 className="mt-2 text-lg font-semibold leading-snug group-hover:text-brand sm:text-xl">
+                <h2 className="mt-2 text-base font-semibold leading-snug group-hover:text-brand sm:text-xl">
                   {post.title}
                 </h2>
                 <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{post.excerpt}</p>

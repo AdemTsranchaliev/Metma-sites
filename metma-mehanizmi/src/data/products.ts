@@ -375,3 +375,64 @@ export function featuredProducts() {
     .filter((product): product is Product => Boolean(product));
 }
 
+const categoryBody: Record<
+  CategoryId,
+  { lead: string; use: string; keywords: string[] }
+> = {
+  mechanisms: {
+    lead: "сериен механизъм за мека мебел",
+    use: "Подходящ за дивани, фотьойли и подматрачни системи. Размери, конфигурация и наличност се потвърждават при запитване.",
+    keywords: ["механизъм за мека мебел", "подматрак", "повдигане на матрак"],
+  },
+  frame: {
+    lead: "рамков механизъм за мека мебел",
+    use: "За фотьойли, кухненски ъгли и ламелни системи. Дължината и конфигурацията се уточняват при запитване.",
+    keywords: ["рамков механизъм", "механизъм фотьойл", "кухненски ъгъл"],
+  },
+  parts: {
+    lead: "мебелен детайл от серийното производство на МЕТМА",
+    use: "Планки, панти, спирачки, колела и свързани компоненти. Количество и наличност при запитване.",
+    keywords: ["мебелни детайли", "планка", "спирачка"],
+  },
+  displays: {
+    lead: "дървен дисплей / поставка от линията на МЕТМА",
+    use: "За витрини, промоции и търговско представяне. Размер и наличност при запитване.",
+    keywords: ["дървен дисплей", "кутии за вино", "поставка"],
+  },
+  auto: {
+    lead: "автоматен детайл за мебелни механизми",
+    use: "Гайки, дистанционери и свързани компоненти. Количество при запитване.",
+    keywords: ["автоматни детайли", "гайка", "дистанционер"],
+  },
+  springs: {
+    lead: "пружина за мебелни механизми",
+    use: "За серийни механизми и подмяна. Тип и количество при запитване.",
+    keywords: ["пружини за механизми", "мебелна пружина"],
+  },
+};
+
+/** Unique on-page description for a product. */
+export function productDescription(product: Product): string {
+  const category = getCategory(product.category);
+  const copy = categoryBody[product.category];
+  return `${product.title} — ${copy.lead} от МЕТМА ООД в Пазарджик. ${category?.summary ?? ""} ${copy.use}`;
+}
+
+/** Meta description ~155 chars, unique per product title. */
+export function productMetaDescription(product: Product): string {
+  const category = getCategory(product.category);
+  const text = `${product.title} | МЕТМА Пазарджик. ${category?.summary ?? ""} Наличност и размери при запитване.`;
+  return text.length > 158 ? `${text.slice(0, 155).trimEnd()}…` : text;
+}
+
+export function productKeywords(product: Product): string[] {
+  const category = getCategory(product.category);
+  return [
+    product.title,
+    ...(category ? [category.name] : []),
+    ...categoryBody[product.category].keywords,
+    "МЕТМА",
+    "Пазарджик",
+  ];
+}
+

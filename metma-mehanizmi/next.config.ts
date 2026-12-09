@@ -1,11 +1,8 @@
 import type { NextConfig } from "next";
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-// Nested under the BG custom domain at /mehanizmi
-const basePath = isGithubPages
-  ? (process.env.NEXT_PUBLIC_BASE_PATH || "/mehanizmi").replace(/\/$/, "") ||
-    "/mehanizmi"
-  : "";
+// Own domain metma.net — no path prefix unless NEXT_PUBLIC_BASE_PATH is set.
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 
 const remotePatterns = [
   {
@@ -25,12 +22,14 @@ const nextConfig: NextConfig = {
   ...(isGithubPages
     ? {
         output: "export" as const,
-        basePath,
-        assetPrefix: basePath,
         trailingSlash: true,
-        env: {
-          NEXT_PUBLIC_BASE_PATH: basePath,
-        },
+        ...(basePath
+          ? {
+              basePath,
+              assetPrefix: basePath,
+              env: { NEXT_PUBLIC_BASE_PATH: basePath },
+            }
+          : {}),
       }
     : {}),
 };

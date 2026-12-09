@@ -8,13 +8,21 @@ import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Продукти",
   description:
-    "Каталог на МЕТМА: механизми, рамкови механизми, детайли, дървени дисплеи, автоматни детайли и пружини.",
+    "Каталог на механизми за мека мебел, рамкови системи, детайли и дървени дисплеи от МЕТМА ООД в Пазарджик. Наличност при запитване.",
   path: "/produkti",
+  keywords: [
+    "каталог механизми",
+    "механизми за мека мебел",
+    "рамкови механизми",
+    "мебелни детайли",
+    "дървени дисплеи",
+    "МЕТМА",
+  ],
 });
 
 export default function ProductsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-20">
       <JsonLd
         data={[
           breadcrumbJsonLd([

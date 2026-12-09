@@ -3,7 +3,7 @@ import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.shortName}`,
   },
   description: siteConfig.defaultDescription,
+  keywords: siteConfig.keywords,
   applicationName: siteConfig.shortName,
   authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
   creator: siteConfig.legalName,
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  alternates: { canonical: siteConfig.url },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.ogLocale,
@@ -51,7 +52,14 @@ export const metadata: Metadata = {
     siteName: siteConfig.legalName,
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
-    images: [{ url: siteConfig.ogImage, alt: siteConfig.defaultTitle }],
+    images: [
+      {
+        url: siteConfig.ogImage,
+        alt: siteConfig.defaultTitle,
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -69,8 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang={siteConfig.locale}
       className={`${body.variable} ${display.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+      <body className="flex min-h-full flex-col overflow-x-clip bg-paper font-sans text-ink">
+        <JsonLd data={[organizationJsonLd(), localBusinessJsonLd(), websiteJsonLd()]} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-3 focus:py-2"

@@ -18,9 +18,21 @@
   --font-display: var(--font-display-face);
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 ::selection {
@@ -49,11 +61,11 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-deep;
+  @apply inline-flex items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-deep sm:py-2.5;
 }
 
 @utility btn-quiet {
-  @apply inline-flex items-center justify-center rounded-md border border-line bg-foam/80 px-5 py-2.5 text-sm font-medium text-ink backdrop-blur-sm transition hover:border-ink;
+  @apply inline-flex items-center justify-center rounded-md border border-line bg-foam/80 px-5 py-3 text-sm font-medium text-ink backdrop-blur-sm transition hover:border-ink sm:py-2.5;
 }
 
 @keyframes home-fade-up {
