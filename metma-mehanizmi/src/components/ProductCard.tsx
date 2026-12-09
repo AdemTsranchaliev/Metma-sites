@@ -7,8 +7,8 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group">
-      <Link href={`/produkti/${product.slug}`} className="block overflow-hidden rounded-[1.25rem] border border-line bg-foam">
-        <div className="relative aspect-[5/4] bg-mist">
+      <Link href={`/produkti/${product.slug}`} className="block">
+        <div className="relative aspect-[5/4] overflow-hidden bg-mist">
           <Image
             src={product.images[0]}
             alt={product.title}
@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
             }`}
           />
         </div>
-        <div className="px-4 py-3.5">
+        <div className="pt-3.5">
           <p className="eyebrow">{category?.name}</p>
           <h3 className="mt-1.5 text-base font-medium leading-snug group-hover:text-brand">
             {product.title}

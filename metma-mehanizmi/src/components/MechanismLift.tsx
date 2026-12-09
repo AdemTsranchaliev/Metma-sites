@@ -1,6 +1,6 @@
 export function MechanismLift() {
   return (
-    <figure className="rounded-[1.25rem] border border-line bg-foam px-3 py-4">
+    <figure className="bg-mist px-4 py-6 sm:px-6 sm:py-8">
       <svg
         viewBox="-16 -40 592 436"
         className="h-auto w-full"

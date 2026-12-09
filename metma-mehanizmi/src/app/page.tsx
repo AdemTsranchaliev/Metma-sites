@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { IconArrow } from "@/components/icons";
 import { MechanismLift } from "@/components/MechanismLift";
 import { ProductCard } from "@/components/ProductCard";
 import { posts } from "@/data/blog";
-import { faqs } from "@/data/faq";
 import {
   categories,
   featuredProducts,
@@ -16,7 +14,7 @@ import {
   productCountLabel,
   productsByCategory,
 } from "@/data/products";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,35 +23,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const steps = [
-  { n: "1", title: "Запитване", text: "Телефон, имейл или формата." },
-  { n: "2", title: "Наличност", text: "Потвърждава се за серийните модели." },
-  { n: "3", title: "Поръчка", text: "От склада или по заявка." },
+  { n: "01", title: "Запитване", text: "Телефон, имейл или формата." },
+  { n: "02", title: "Наличност", text: "Потвърждава се за серийните модели." },
+  { n: "03", title: "Поръчка", text: "От склада или по заявка." },
 ];
-
-function SectionTitle({
-  title,
-  href,
-  linkLabel,
-}: {
-  title: string;
-  href?: string;
-  linkLabel?: string;
-}) {
-  return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-        <span className="mt-3 block h-1 w-14 rounded-full bg-brand" />
-      </div>
-      {href && linkLabel ? (
-        <Link href={href} className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
-          {linkLabel}
-          <IconArrow className="h-4 w-4" />
-        </Link>
-      ) : null}
-    </div>
-  );
-}
 
 export default function Home() {
   const featured = featuredProducts().slice(0, 4);
@@ -61,107 +34,110 @@ export default function Home() {
 
   return (
     <>
-      <JsonLd data={faqJsonLd(faqs.slice(0, 4))} />
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:py-16">
-        <div>
-          <h1 className="display text-[clamp(3rem,6vw,5.2rem)]">
-            Механизми
-            <br />
-            за мека мебел
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-8 text-muted">
-            Серийно производство в Пазарджик. На склад и по заявка.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/kontakti" className="btn gap-2">
-              Запитване
-              <IconArrow className="h-4 w-4" />
-            </Link>
-            <Link href="/produkti" className="btn-quiet">
-              Каталог
-            </Link>
-          </div>
-          <div className="mt-8 w-full max-w-44">
-            <MechanismLift />
-          </div>
-        </div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: siteConfig.defaultTitle,
+          description: siteConfig.defaultDescription,
+          url: siteConfig.url,
+        }}
+      />
+
+      <section className="relative isolate min-h-[calc(100svh-4.25rem)] overflow-hidden bg-[#eceae6]">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.55]"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,255,255,0.9), transparent 70%), linear-gradient(135deg, #f4f2ee 0%, #e8e5df 48%, #ddd9d2 100%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.18]"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(-18deg, transparent 0 11px, rgba(36,34,32,0.045) 11px 12px)",
+          }}
+        />
+
         {hero ? (
-          <Link
-            href={`/produkti/${hero.slug}`}
-            aria-label={hero.title}
-            className="group relative block aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-mist"
-          >
+          <div className="home-hero-media absolute inset-y-0 right-0 w-full lg:w-[58%]">
             <Image
               src={hero.images[0]}
-              alt={hero.title}
+              alt=""
               fill
               priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain p-8 transition duration-700 group-hover:scale-[1.03]"
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-contain object-center p-6 sm:p-10 lg:object-right lg:p-8 xl:p-12"
             />
-          </Link>
+          </div>
         ) : null}
-      </section>
 
-      <div className="border-y border-line bg-foam">
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-4 sm:px-8">
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              href={`/produkti/kategoria/${category.id}`}
-              className="shrink-0 rounded-full border border-line bg-paper px-4 py-2 text-sm transition hover:border-brand hover:text-brand"
-            >
-              {category.name}
-            </Link>
-          ))}
-          <Link
-            href="/produkti"
-            className="shrink-0 rounded-full bg-brand px-4 py-2 text-sm text-white transition hover:bg-brand-deep"
-          >
-            Всички
-          </Link>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#eceae6] via-[#eceae6]/88 to-[#eceae6]/35 lg:bg-gradient-to-r lg:from-[#eceae6] lg:via-[#eceae6]/92 lg:to-transparent" />
+
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.25rem)] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 sm:px-8 sm:pb-16 lg:justify-center lg:pb-20">
+          <div className="home-hero-copy max-w-xl">
+            <p className="display text-[clamp(3.4rem,11vw,7rem)] text-brand">МЕТМА</p>
+            <h1 className="mt-3 max-w-[14ch] text-[clamp(1.65rem,3.6vw,2.65rem)] font-semibold leading-[1.1] tracking-tight text-ink">
+              Механизми за мека мебел
+            </h1>
+            <p className="mt-5 max-w-md text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              Серийно производство в Пазарджик. На склад и по заявка.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/kontakti" className="btn gap-2">
+                Запитване
+                <IconArrow className="h-4 w-4" />
+              </Link>
+              <Link href="/produkti" className="btn-quiet">
+                Каталог
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-20">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Серийно производство
-          <span className="mt-4 block h-1 w-14 rounded-full bg-brand" />
-        </h2>
-        <p className="text-lg leading-8 text-muted">
-          Механизми, модули и детайли за мека мебел. Постоянни наличности за серийните модели и
-          индивидуални поръчки.
-        </p>
       </section>
 
-      <section className="bg-mist/70">
+      <section className="border-b border-line bg-foam">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <SectionTitle title="Каталог" href="/produkti" linkLabel={`${products.length} продукта`} />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => {
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)]">Каталог</h2>
+              <p className="mt-3 max-w-md text-muted">
+                Шест групи — механизми, рамки, детайли и дисплеи.
+              </p>
+            </div>
+            <Link href="/produkti" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+              {products.length} продукта
+              <IconArrow className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">
+            {categories.map((category, index) => {
               const sample = productsByCategory(category.id)[0];
               return (
                 <Link
                   key={category.id}
                   href={`/produkti/kategoria/${category.id}`}
-                  className="group overflow-hidden rounded-2xl border border-line bg-foam"
+                  className="home-catalog-item group block"
+                  style={{ animationDelay: `${index * 60}ms` }}
                 >
-                  <span className="relative block aspect-[4/3] bg-mist">
+                  <span className="relative block aspect-[5/4] overflow-hidden bg-mist">
                     {sample ? (
                       <Image
                         src={sample.images[0]}
-                        alt={category.name}
+                        alt=""
                         fill
-                        sizes="(min-width: 1024px) 33vw, 50vw"
+                        sizes="(min-width: 768px) 33vw, 50vw"
                         className={`transition duration-700 group-hover:scale-[1.04] ${
-                          category.id === "displays" ? "object-cover" : "object-contain p-8"
+                          category.id === "displays" ? "object-cover" : "object-contain p-6 sm:p-8"
                         }`}
                       />
                     ) : null}
                   </span>
-                  <span className="flex items-center justify-between gap-3 px-4 py-4">
-                    <span className="font-medium">{category.name}</span>
-                    <span className="text-sm text-muted">
+                  <span className="mt-3 flex items-baseline justify-between gap-3">
+                    <span className="text-base font-medium group-hover:text-brand">{category.name}</span>
+                    <span className="shrink-0 text-sm tabular-nums text-muted">
                       {productCountLabel(productsByCategory(category.id).length)}
                     </span>
                   </span>
@@ -172,24 +148,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <SectionTitle title="Как се поръчва" href="/kontakti" linkLabel="Запитване" />
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {steps.map((step) => (
-            <li key={step.n} className="rounded-2xl border border-line bg-foam px-6 py-6">
-              <p className="display text-3xl text-brand">{step.n}</p>
-              <h3 className="mt-3 text-lg font-medium">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="overflow-hidden border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)]">Как се поръчва</h2>
+            <p className="mt-3 max-w-md text-muted">Три стъпки от запитването до доставката.</p>
+            <ol className="mt-10 space-y-8">
+              {steps.map((step) => (
+                <li key={step.n} className="grid grid-cols-[auto_1fr] gap-5">
+                  <span className="display text-3xl text-brand">{step.n}</span>
+                  <span>
+                    <span className="block text-lg font-medium">{step.title}</span>
+                    <span className="mt-1 block text-sm leading-6 text-muted">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <Link href="/kontakti" className="btn mt-10 gap-2">
+              Изпрати запитване
+              <IconArrow className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="home-lift mx-auto w-full max-w-md lg:max-w-none">
+            <MechanismLift />
+          </div>
+        </div>
       </section>
 
       {featured.length > 0 ? (
-        <section className="border-y border-line bg-foam">
+        <section className="border-b border-line bg-foam">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-            <SectionTitle title="Последно в каталога" href="/produkti" linkLabel="Всички" />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)]">От каталога</h2>
+              <Link href="/produkti" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+                Всички
+                <IconArrow className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((product) => (
                 <ProductCard key={product.slug} product={product} />
               ))}
@@ -198,38 +194,36 @@ export default function Home() {
         </section>
       ) : null}
 
-      <section>
-        <div className="mx-auto grid max-w-6xl gap-16 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2">
-          <div>
-            <SectionTitle title="Въпроси" href="/za-nas#vaprosi" linkLabel="Всички" />
-            <div className="mt-6">
-              <FaqList items={faqs.slice(0, 4)} />
-            </div>
+      <section className="bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)]">Блог</h2>
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm hover:text-brand">
+              Всички
+              <IconArrow className="h-4 w-4" />
+            </Link>
           </div>
-          <div>
-            <SectionTitle title="Блог" href="/blog" linkLabel="Всички" />
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="group flex items-center gap-4 py-4">
-                    <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-mist">
-                      <Image
-                        src={post.image}
-                        alt={post.title}
-                        fill
-                        sizes="64px"
-                        className={post.cover ? "object-cover" : "object-contain p-1.5"}
-                      />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium group-hover:text-brand">{post.title}</span>
-                      <span className="mt-0.5 block truncate text-sm text-muted">{post.excerpt}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mt-10 divide-y divide-line border-y border-line">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="group flex items-center gap-5 py-5">
+                  <span className="relative h-20 w-28 shrink-0 overflow-hidden bg-mist sm:h-24 sm:w-36">
+                    <Image
+                      src={post.image}
+                      alt=""
+                      fill
+                      sizes="144px"
+                      className={post.cover ? "object-cover" : "object-contain p-2"}
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-lg font-medium group-hover:text-brand">{post.title}</span>
+                    <span className="mt-1 block text-sm text-muted">{post.excerpt}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
