@@ -56,7 +56,7 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[58%_48%] sm:object-[64%_42%]"
+            className="object-cover object-[72%_45%] sm:object-[68%_40%]"
           />
         </div>
 
@@ -64,14 +64,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 55% 50% at 72% 42%, transparent 0%, rgba(12,10,9,0.35) 55%, rgba(12,10,9,0.78) 100%), linear-gradient(180deg, rgba(12,10,9,0.55) 0%, rgba(12,10,9,0.18) 34%, rgba(12,10,9,0.55) 68%, rgba(12,10,9,0.94) 100%), linear-gradient(105deg, rgba(12,10,9,0.9) 0%, rgba(12,10,9,0.55) 36%, rgba(12,10,9,0.12) 62%, rgba(12,10,9,0.4) 100%)",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-18deg, transparent 0 14px, rgba(255,255,255,0.045) 14px 15px)",
+              "linear-gradient(180deg, rgba(12,10,9,0.42) 0%, rgba(12,10,9,0.12) 36%, rgba(12,10,9,0.4) 70%, rgba(12,10,9,0.88) 100%), linear-gradient(105deg, rgba(12,10,9,0.78) 0%, rgba(12,10,9,0.38) 38%, rgba(12,10,9,0.08) 66%, rgba(12,10,9,0.28) 100%)",
           }}
         />
 
