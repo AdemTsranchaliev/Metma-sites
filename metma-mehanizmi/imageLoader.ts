@@ -10,5 +10,8 @@ export default function cloudflareLoader({
   width: number;
   quality?: number;
 }) {
-  return optimizeMediaUrl(src, { width, quality: quality ?? 85 });
+  return optimizeMediaUrl(src, {
+    width: Math.min(width, 1920),
+    quality: quality ?? 85,
+  });
 }

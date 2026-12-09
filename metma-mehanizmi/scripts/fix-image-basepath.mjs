@@ -1,7 +1,7 @@
 /**
- * next/image with unoptimized skips custom loaders, so static export still
- * emits /images/... — prefix only those public assets for GitHub Pages.
- * Do NOT rewrite page hrefs (that doubles basePath on client navigation).
+ * Prefix only leftover local /images, /videos and favicon for GitHub Pages.
+ * Never touch absolute Cloudflare / external URLs — rewriting "/images/"
+ * inside media.metma-bg.com paths used to break logos.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -11,10 +11,23 @@ const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "/mehanizmi").replace(
   "",
 );
 const outDir = path.join(process.cwd(), "out");
+const PROTECT = "\0CFMEDIA\0";
+
+function protectAbsolute(content) {
+  return content.replace(
+    /https?:\/\/[^\s"'\\<>]+/g,
+    (url) => url.replaceAll("/images/", PROTECT),
+  );
+}
+
+function unprotectAbsolute(content) {
+  return content.replaceAll(PROTECT, "/images/");
+}
 
 function rewrite(content) {
   if (!BASE) return content;
-  let next = content.replaceAll(`${BASE}/images/`, "\0BASEIMG\0");
+  let next = protectAbsolute(content);
+  next = next.replaceAll(`${BASE}/images/`, "\0BASEIMG\0");
   next = next.replaceAll(`${BASE}/videos/`, "\0BASEVID\0");
   next = next.replaceAll(`${BASE}/favicon.png`, "\0BASEFAV\0");
   next = next.replaceAll("/images/", `${BASE}/images/`);
@@ -23,7 +36,7 @@ function rewrite(content) {
   next = next.replaceAll("\0BASEIMG\0", `${BASE}/images/`);
   next = next.replaceAll("\0BASEVID\0", `${BASE}/videos/`);
   next = next.replaceAll("\0BASEFAV\0", `${BASE}/favicon.png`);
-  return next;
+  return unprotectAbsolute(next);
 }
 
 /**
@@ -119,4 +132,4 @@ if (fs.existsSync(bgDir)) {
   console.log("Copied Bulgarian pages to the site root");
 }
 
-console.log(`Prefixed /images, /videos and /favicon with ${BASE}`);
+console.log(`Prefixed local /images, /videos and /favicon with ${BASE}`);
